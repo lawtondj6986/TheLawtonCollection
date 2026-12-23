@@ -39,6 +39,9 @@ test("payment calculator adds tax, insurance, and fees", () => {
   assert.equal(result("payment", {}, "Estimated monthly payment"), "$3,160");
   assert.equal(result("payment", { hoa: 300 }, "Estimated monthly payment"), "$3,460");
   assert.equal(result("payment", { down: 100 }, "Loan payment"), "$0");
+  assert.equal(result("payment", { pmi: 150 }, "Estimated monthly payment"), "$3,310");
+  // 10% of 450,000 down plus 9,000 closing costs
+  assert.equal(result("payment", {}, "Cash needed at closing"), "$54,000");
 });
 
 test("seller net subtracts every cost", () => {

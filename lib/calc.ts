@@ -93,7 +93,7 @@ export const calculators: Calculator[] = [
     id: "payment",
     label: "Monthly payment",
     title: "What would my monthly payment be?",
-    intro: "The loan payment, property tax, and insurance, added up into one monthly number.",
+    intro: "The loan payment, property tax, and insurance in one monthly number, plus the cash you would need at closing.",
     purpose: "buying",
     fields: [
       { key: "price", label: "Home price", kind: "money", step: 5000, wide: true },
@@ -103,21 +103,24 @@ export const calculators: Calculator[] = [
       { key: "hoa", label: "Condo or association fee", kind: "money", step: 25, hint: "Per month, if any" },
       { key: "tax", label: "Property tax", kind: "money", step: 100, hint: "Per year" },
       { key: "ins", label: "Home insurance", kind: "money", step: 100, hint: "Per year" },
+      { key: "pmi", label: "Mortgage insurance", kind: "money", step: 10, hint: "Per month. Common under 20% down" },
+      { key: "closing", label: "Closing costs", kind: "money", step: 500, hint: "Lender and attorney fees. An example" },
     ],
-    defaults: { price: 450000, down: 10, rate: 6.5, term: "30", hoa: 0, tax: 5400, ins: 1800 },
+    defaults: { price: 450000, down: 10, rate: 6.5, term: "30", hoa: 0, tax: 5400, ins: 1800, pmi: 0, closing: 9000 },
     compute: (v) => {
       const price = num(v, "price");
       const loan = price * (1 - Math.min(100, num(v, "down")) / 100);
       const pi = monthlyPayment(loan, num(v, "rate"), num(v, "term"));
       const taxIns = num(v, "tax") / 12 + num(v, "ins") / 12;
       return [
-        { label: "Estimated monthly payment", value: usd(pi + taxIns + num(v, "hoa")), note: "loan, property tax, insurance, and fees", primary: true },
+        { label: "Estimated monthly payment", value: usd(pi + taxIns + num(v, "hoa") + num(v, "pmi")), note: "loan, property tax, insurance, and fees", primary: true },
         { label: "Loan payment", value: usd(pi), note: "principal and interest, per month" },
-        { label: "Tax and insurance", value: usd(taxIns), note: "per month" },
+        { label: "Tax and insurance", value: usd(taxIns + num(v, "pmi")), note: "per month" },
         { label: "Loan amount", value: usd(loan), note: `${usd(price - loan)} down` },
+        { label: "Cash needed at closing", value: usd(price - loan + num(v, "closing")), note: "down payment plus closing costs" },
       ];
     },
-    footnote: `${general} With less than 20% down, most loans add mortgage insurance, which is not included here.`,
+    footnote: `${general} With less than 20% down, most loans add mortgage insurance; ask your lender for the monthly amount and enter it. Closing costs vary by lender and loan, and some first-time buyer programs help with them.`,
   },
   {
     id: "afford",

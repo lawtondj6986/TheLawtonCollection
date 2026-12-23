@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PrintButton } from "./PrintButton";
-import { calculators, getCalculator, PREFILL_KEY, summarize, type Field, type Prefill, type Values } from "@/lib/calc";
+import { affordablePrice, calculators, getCalculator, num, PREFILL_KEY, summarize, type Field, type Prefill, type Values } from "@/lib/calc";
 
 const box =
   "flex min-h-13 items-center border border-line bg-white focus-within:border-navy focus-within:outline-2 focus-within:outline-brass";
@@ -93,6 +93,21 @@ export function Calculators() {
   const set = (key: string, value: number | string) => setAll((prev) => ({ ...prev, [calc.id]: { ...prev[calc.id], [key]: value } }));
   const router = useRouter();
 
+  // Carries the price from "What I can afford" into the payment calculator.
+  function tryInPayment() {
+    const cash = num(v, "cash");
+    const price = Math.round(affordablePrice(num(v, "income"), num(v, "debts"), cash, num(v, "rate"), num(v, "term")).price / 1000) * 1000;
+    if (price <= 0) return;
+    const down = Math.min(100, Math.round((cash / price) * 10000) / 100);
+    // Same tax-and-insurance assumption the affordability estimate used
+    // (about 1.6% of the price a year), so the two answers agree.
+    const tax = Math.round((price * 0.012) / 100) * 100;
+    const ins = Math.round((price * 0.004) / 100) * 100;
+    setAll((prev) => ({ ...prev, payment: { ...prev.payment, price, down, rate: v.rate, term: v.term, tax, ins } }));
+    choose("payment");
+    document.getElementById("calc-panel")?.scrollIntoView({ block: "start" });
+  }
+
   // Hands the numbers to the contact form. Nothing is sent until the person
   // fills in their name and presses Send there.
   function sendToMichelle() {
@@ -171,10 +186,19 @@ export function Calculators() {
                 </div>
               ))}
             </dl>
+            {calc.id === "afford" ? (
+              <button
+                type="button"
+                onClick={tryInPayment}
+                className="mt-8 flex min-h-13 w-full items-center justify-center bg-salt px-6 text-[1.05rem] font-semibold text-navy hover:bg-white sm:w-fit print:hidden"
+              >
+                See the monthly payment at this price
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={sendToMichelle}
-              className="mt-8 inline-flex min-h-13 w-full items-center justify-center border border-brass px-6 text-[1.05rem] font-semibold text-salt hover:bg-salt hover:text-navy sm:w-auto print:hidden"
+              className={`${calc.id === "afford" ? "mt-3" : "mt-8"} flex min-h-13 w-full items-center justify-center border border-brass px-6 text-[1.05rem] font-semibold text-salt hover:bg-salt hover:text-navy sm:w-fit print:hidden`}
             >
               Send these numbers to Michelle
             </button>
