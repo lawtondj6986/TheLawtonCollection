@@ -119,7 +119,7 @@ export default function HomePage() {
 
       {/* Two shores, after public/brand/08-social-frame.jpg. Equal paths. */}
       <section aria-labelledby="two-shores" className="py-20 sm:py-24">
-        <Container>
+        <Container className="reveal">
           <div className="max-w-2xl">
             <p className="eyebrow">Two shores</p>
             <h2 id="two-shores" className="mt-3 text-4xl sm:text-5xl">
@@ -132,21 +132,64 @@ export default function HomePage() {
               caption="Cape Cod"
               image={images.capeShore}
               places={["Falmouth", ...capeTowns.map((t) => t.name)]}
-              line="Falmouth and the Upper Cape."
+              kind="Waterfront, village, and year-round homes in Falmouth and the Upper Cape."
             />
             <ShoreCard
               href="/south-shore"
               caption="South Shore"
               image={images.southShoreStreet}
               places={[easton.name, brockton.name, ...southShoreTowns.slice(0, 4).map((t) => t.name)]}
-              line="Easton and Greater Brockton."
+              kind="First homes, family homes, and two- and three-families in Easton and Greater Brockton."
             />
           </div>
         </Container>
       </section>
 
-      <section aria-labelledby="how" className="border-y border-line bg-sand/60 py-20 sm:py-24">
-        <Container>
+      <section aria-labelledby="paths" className="relative overflow-hidden bg-navy py-20 text-salt sm:py-24">
+        <Monogram className="pointer-events-none absolute -right-10 -bottom-16 h-[28rem] w-auto text-salt/[0.04]" />
+        <Container className="relative reveal">
+          <p className="text-[0.85rem] font-bold tracking-[0.14em] text-brass-light uppercase">Start where you are</p>
+          <h2 id="paths" className="mt-3 max-w-2xl text-4xl text-salt sm:text-5xl">
+            Three kinds of help, one person to call.
+          </h2>
+          <ul className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+            {[
+              {
+                href: "/how-it-works#buying",
+                title: "Buying your first home",
+                body: "The steps, the paperwork, and what you can afford, explained before you look at a single house.",
+                cta: "See how buying works",
+              },
+              {
+                href: "/home-value",
+                title: "Selling a family home",
+                body: "An honest price, a short list of what is worth fixing, and what you would walk away with.",
+                cta: "Ask what your home is worth",
+              },
+              {
+                href: "/fine-homes",
+                title: "Waterfront and fine homes",
+                body: "A careful, private sale for a house on the water or one that has been in the family for generations.",
+                cta: "See how Michelle handles it",
+              },
+            ].map((path) => (
+              <li key={path.href}>
+                <Link href={path.href} className="group flex h-full flex-col border-t border-brass pt-6">
+                  <h3 className="text-[1.9rem] leading-tight text-salt">{path.title}</h3>
+                  <p className="mt-3 flex-1 text-salt/85">{path.body}</p>
+                  <p className="mt-5 font-semibold text-salt">
+                    <span className="border-b border-brass group-hover:border-salt">{path.cta}</span>
+                    <span aria-hidden> →</span>
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="how" className="border-b border-line bg-sand/60 py-20 sm:py-24">
+        <Container className="reveal">
           <div className="flex flex-col gap-8 sm:flex-row sm:items-end">
             <Headshot className="w-40 shrink-0 sm:w-44" />
             <div>
@@ -186,29 +229,29 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <p className="mt-12 border-t border-line pt-6 text-ink/90">
-            Selling a waterfront home or a house that has been in the family for generations?{" "}
-            <Link href="/fine-homes" className="link font-semibold">
-              There is a careful way to do it.
-            </Link>
-          </p>
         </Container>
       </section>
 
       <section aria-labelledby="answers" className="py-20 sm:py-24">
-        <Container>
+        <Container className="reveal">
           <p className="eyebrow">Straight answers</p>
           <h2 id="answers" className="mt-3 max-w-2xl text-4xl sm:text-5xl">
             Questions people ask before they call
           </h2>
-          <dl className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
-            {faq.map((item) => (
-              <div key={item.q} className="border-t border-line pt-6">
-                <dt className="font-serif text-[1.65rem] leading-snug text-navy">{item.q}</dt>
-                <dd className="mt-2.5 text-ink/90">{item.a}</dd>
-              </div>
+          <div className="mt-10 max-w-3xl border-b border-line">
+            {faq.map((item, index) => (
+              <details key={item.q} open={index === 0} className="group border-t border-line">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 [&::-webkit-details-marker]:hidden">
+                  <span className="font-serif text-[1.55rem] leading-snug text-navy sm:text-[1.7rem]">{item.q}</span>
+                  <span aria-hidden className="relative mt-2 size-5 shrink-0">
+                    <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-brass-deep" />
+                    <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-brass-deep transition-transform duration-200 group-open:rotate-90 motion-reduce:transition-none" />
+                  </span>
+                </summary>
+                <p className="pb-6 pr-10 text-ink/90">{item.a}</p>
+              </details>
             ))}
-          </dl>
+          </div>
           <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href="/contact">Talk with Michelle</ButtonLink>
             <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
@@ -224,6 +267,7 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {listings.length ? (
       <section aria-labelledby="collection" className="border-t border-line py-20 sm:py-24">
         <Container>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -237,28 +281,14 @@ export default function HomePage() {
               <span className="border-b border-brass">See all homes</span> <span aria-hidden>→</span>
             </Link>
           </div>
-          {listings.length ? (
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {listings.map((listing) => (
-                <ListingCard key={listing.slug} listing={listing} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-10 flex flex-col gap-6 border border-line bg-white p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-xl">
-                <p className="font-serif text-[1.9rem] leading-tight text-navy">New listings are on the way.</p>
-                <p className="mt-2 text-ink/90">
-                  Some homes sell before they&rsquo;re ever listed. Tell Michelle what you&rsquo;re looking for and
-                  she&rsquo;ll keep an eye out for you.
-                </p>
-              </div>
-              <ButtonLink href="/contact" className="shrink-0">
-                Tell Michelle what you need
-              </ButtonLink>
-            </div>
-          )}
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {listings.map((listing) => (
+              <ListingCard key={listing.slug} listing={listing} />
+            ))}
+          </div>
         </Container>
       </section>
+      ) : null}
 
       <section aria-labelledby="letter" className="pb-4">
         <Container className="grid grid-cols-1 gap-10 border-t border-brass pt-16 md:grid-cols-2 md:items-center">
@@ -284,31 +314,36 @@ export default function HomePage() {
 function ShoreCard({
   href,
   caption,
+  kind,
   image,
   places,
-  line,
 }: {
   href: string;
   caption: string;
+  kind: string;
   image: { src: string; alt: string };
   places: string[];
-  line: string;
 }) {
   return (
     <Link href={href} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden bg-sand sm:aspect-[3/4] md:aspect-[4/5]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-navy sm:aspect-[3/4] md:aspect-[4/5]">
         <Image
           src={image.src}
           alt={image.alt}
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
         />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-navy/90 via-navy/45 to-transparent sm:h-3/5" />
+        <div className="absolute inset-x-0 bottom-0 p-5 pr-24 sm:p-8 sm:pr-32">
+          <span aria-hidden className="block h-px w-14 bg-brass-light" />
+          <h3 className="mt-3 text-[2.3rem] leading-none whitespace-nowrap text-salt sm:mt-4 sm:text-[3.1rem]">{caption}</h3>
+          <p className="mt-2.5 hidden text-[1.1rem] leading-snug text-salt sm:block">{kind}</p>
+        </div>
       </div>
-      <h3 className="mt-5 text-[2.3rem]">{caption}</h3>
-      <p className="mt-1 text-ink/90">{line}</p>
-      <p className="mt-2 text-base text-shingle-deep">{places.join(" · ")}</p>
-      <p className="mt-4 font-semibold text-navy">
+      <p className="mt-4 text-ink/90 sm:hidden">{kind}</p>
+      <p className="mt-2 text-base text-shingle-deep sm:mt-4">{places.join(" · ")}</p>
+      <p className="mt-2 font-semibold text-navy">
         <span className="border-b border-brass/70 group-hover:border-navy">Explore {caption === "Cape Cod" ? caption : `the ${caption}`}</span>
         <span aria-hidden> →</span>
       </p>
