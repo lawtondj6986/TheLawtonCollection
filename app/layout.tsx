@@ -20,10 +20,8 @@ const cormorant = localFont({
 });
 
 const sourceSans = localFont({
-  src: [
-    { path: "../assets/fonts/source-sans-3-latin-wght-normal.woff2", style: "normal" },
-    { path: "../assets/fonts/source-sans-3-latin-wght-italic.woff2", style: "italic" },
-  ],
+  // Upright only: every italic on the site is set in the serif face.
+  src: "../assets/fonts/source-sans-3-latin-wght-normal.woff2",
   weight: "200 900",
   variable: "--font-source-sans",
   display: "swap",
