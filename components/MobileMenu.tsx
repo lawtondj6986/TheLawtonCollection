@@ -8,13 +8,14 @@ type Item = { href: string; label: string };
 
 type Props = {
   items: readonly Item[];
+  towns: { label: string; links: Item[] }[];
   phone: string;
   phoneHref: string;
   email: string;
   emailHref: string;
 };
 
-export function MobileMenu({ items, phone, phoneHref, email, emailHref }: Props) {
+export function MobileMenu({ items, towns, phone, phoneHref, email, emailHref }: Props) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const panelId = useId();
@@ -48,7 +49,7 @@ export function MobileMenu({ items, phone, phoneHref, email, emailHref }: Props)
         id={panelId}
         aria-label="Main"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-40 border-y border-line bg-salt px-5 pb-6 shadow-[0_12px_24px_-18px_rgba(11,31,51,0.35)]"
+        className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-9.5rem)] overflow-y-auto overscroll-contain border-y border-line bg-salt px-5 pb-6 shadow-[0_12px_24px_-18px_rgba(11,31,51,0.35)]"
       >
         <ul className="divide-y divide-line">
           {items.map((item) => {
@@ -66,7 +67,21 @@ export function MobileMenu({ items, phone, phoneHref, email, emailHref }: Props)
             );
           })}
         </ul>
-        <div className="mt-2 space-y-1 border-t border-line pt-4">
+        {towns.map((group) => (
+          <div key={group.label} className="border-t border-line py-3.5">
+            <p className="text-[0.85rem] font-bold tracking-[0.14em] text-brass-deep uppercase">{group.label}</p>
+            <ul className="mt-1 flex flex-wrap gap-x-5">
+              {group.links.map((town) => (
+                <li key={town.href}>
+                  <Link href={town.href} className="inline-block py-2 text-[1.05rem] text-navy underline decoration-brass/60 underline-offset-4">
+                    {town.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className="space-y-1 border-t border-line pt-4">
           <a href={phoneHref} className="block py-1.5 text-lg font-semibold text-navy select-text">
             {phone}
           </a>

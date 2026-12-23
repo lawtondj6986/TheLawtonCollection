@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
 import { Monogram } from "@/components/Monogram";
 import { PrintButton } from "@/components/PrintButton";
+import { ShareButton } from "@/components/ShareButton";
 
 export const metadata = pageMeta({
   title: "How buying and selling works",
@@ -75,6 +76,7 @@ export default function HowItWorksPage() {
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 print:hidden">
           <ButtonLink href="/contact">Talk with Michelle</ButtonLink>
           <PrintButton label="Print as a handout" />
+          <ShareButton title={`How buying and selling works · ${site.name}`} />
           <ButtonLink href="/home-value" variant="secondary">
             What is my home worth?
           </ButtonLink>

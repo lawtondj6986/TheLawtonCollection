@@ -22,5 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((listing) => !listing.sample)
       .map((listing) => `/collection/${listing.slug}`),
   ];
-  return paths.map((path) => ({ url: `${site.url}${path}` }));
+  const lastModified = new Date();
+  const priority = (path: string) => (path === "/" ? 1 : /^\/(cape-cod|south-shore)/.test(path) ? 0.9 : path === "/privacy" ? 0.2 : 0.7);
+  return paths.map((path) => ({ url: `${site.url}${path}`, lastModified, changeFrequency: "monthly" as const, priority: priority(path) }));
 }

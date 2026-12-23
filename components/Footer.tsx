@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "./ui";
 import { Monogram } from "./Monogram";
 import { mailHref, nav, site, telHref } from "@/lib/site";
+import { capePlaces, southShorePlaces, southShoreTowns } from "@/content/places";
 
 // Footer brand block uses the yard-sign proportion from
 // public/brand/03-home-hero.jpg: navy panel, thin brass frame, LC, name, region.
@@ -116,6 +117,32 @@ export function Footer() {
           </div>
         </div>
       </Container>
+
+      <div className="border-t border-brass/40">
+        <Container className="space-y-2 py-7 text-base leading-relaxed text-salt/80">
+          <p>
+            <Link href="/cape-cod" className="font-semibold text-salt hover:underline">Cape Cod</Link>
+            {capePlaces.map((p) => (
+              <span key={p.slug}>
+                {" · "}
+                <Link href={p.path} className="hover:text-salt hover:underline">{p.name}</Link>
+              </span>
+            ))}
+          </p>
+          <p>
+            <Link href="/south-shore" className="font-semibold text-salt hover:underline">South Shore</Link>
+            {southShorePlaces.map((p) => (
+              <span key={p.slug}>
+                {" · "}
+                <Link href={p.path} className="hover:text-salt hover:underline">{p.name}</Link>
+              </span>
+            ))}
+            {southShoreTowns.map((t) => (
+              <span key={t.name}> · {t.name}</span>
+            ))}
+          </p>
+        </Container>
+      </div>
 
       <div className="border-t border-brass/40">
         <Container className="grid grid-cols-1 gap-4 py-8 text-base leading-relaxed text-salt/75 md:grid-cols-2 md:gap-10">

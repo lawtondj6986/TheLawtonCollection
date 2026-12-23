@@ -3,6 +3,7 @@ import { Lockup } from "./Lockup";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 import { mailHref, nav, site, telHref } from "@/lib/site";
+import { capePlaces, southShorePlaces } from "@/content/places";
 
 export function Header() {
   return (
@@ -31,6 +32,10 @@ export function Header() {
         </div>
         <MobileMenu
           items={nav}
+          towns={[
+            { label: "Cape Cod", links: capePlaces.map((p) => ({ href: p.path, label: p.name })) },
+            { label: "South Shore", links: southShorePlaces.map((p) => ({ href: p.path, label: p.name })) },
+          ]}
           phone={site.phone}
           phoneHref={telHref}
           email={site.email}

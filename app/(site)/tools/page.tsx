@@ -3,6 +3,7 @@ import { Calculators } from "@/components/Calculators";
 import { pageMeta } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
 import { Monogram } from "@/components/Monogram";
+import { ShareButton } from "@/components/ShareButton";
 
 export const metadata = pageMeta({
   title: "Calculators",
@@ -44,6 +45,7 @@ export default function ToolsPage() {
           <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
             or call {site.phone}
           </a>
+          <ShareButton title={`Calculators · ${site.name}`} label="Share these calculators" />
         </div>
       </Container>
     </>

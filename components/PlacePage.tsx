@@ -3,7 +3,8 @@ import { Container, Rule } from "./ui";
 import { Photo } from "./Photo";
 import { Monogram } from "./Monogram";
 import { LeadForm } from "./LeadForm";
-import { marketLabel, type Place } from "@/content/places";
+import { allPlaces, marketLabel, type Place } from "@/content/places";
+import { ShareButton } from "./ShareButton";
 import { placeImages } from "@/content/images";
 import { site } from "@/lib/site";
 
@@ -113,6 +114,29 @@ export function PlacePage({ place }: { place: Place }) {
                 {place.slug === "brockton" ? "Two- or three-family: would the rent help pay the mortgage?" : "Run the numbers with a calculator"}
               </a>
             </p>
+          </section>
+
+          <section aria-labelledby="nearby">
+            <h2 id="nearby" className="text-[2rem]">Nearby</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {allPlaces
+                .filter((other) => other.market === place.market && other.slug !== place.slug)
+                .map((other) => (
+                  <li key={other.slug}>
+                    <Link href={other.path} className="inline-flex min-h-11 items-center border border-line bg-white px-4 font-semibold text-navy hover:border-navy">
+                      {other.name}
+                    </Link>
+                  </li>
+                ))}
+              <li>
+                <Link href={place.market === "cape" ? "/south-shore" : "/cape-cod"} className="inline-flex min-h-11 items-center px-2 font-semibold text-navy underline decoration-brass underline-offset-4">
+                  {place.market === "cape" ? "The South Shore" : "Cape Cod"}
+                </Link>
+              </li>
+            </ul>
+            <div className="mt-5">
+              <ShareButton title={`${place.name} · ${site.name}`} />
+            </div>
           </section>
         </div>
 

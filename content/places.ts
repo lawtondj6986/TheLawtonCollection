@@ -216,4 +216,6 @@ export const southShoreTowns = [
 
 export const capePlaces: Place[] = [...villages, ...capeTowns];
 
-export const allPlaces: Place[] = [...capePlaces, easton, brockton];
+export const southShorePlaces: Place[] = [easton, brockton];
+
+export const allPlaces: Place[] = [...capePlaces, ...southShorePlaces];

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const village = capePlaces.find((v) => v.slug === slug);
   if (!village) return {};
   return pageMeta({
-    title: village.town === village.name ? `${village.name}, Cape Cod` : `${village.name}, ${village.town}`,
+    title: village.town === village.name ? `${village.name} Real Estate, Cape Cod` : `${village.name} Real Estate, ${village.town}`,
     description: (() => {
       const base = `${village.name} homes for sale and local notes from Michelle Lawton, real estate agent for Falmouth and the Upper Cape.`;
       const full = `${base} ${village.summary}`;

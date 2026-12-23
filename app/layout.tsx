@@ -48,6 +48,8 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: { card: "summary_large_image" },
+  appleWebApp: { title: "Lawton Collection", statusBarStyle: "default" },
+  formatDetection: { telephone: true, email: true },
   // Paste the codes from Google Search Console / Bing Webmaster Tools into
   // these env vars to verify the site; no code change needed.
   verification: {

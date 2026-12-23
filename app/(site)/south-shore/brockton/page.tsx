@@ -3,7 +3,7 @@ import { brockton } from "@/content/places";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Brockton, South Shore",
+  title: "Brockton Real Estate, South Shore",
   description:
     "Brockton homes for sale and local notes from Michelle Lawton, real estate agent for Greater Brockton. First homes, two- and three-families, family estates.",
   path: brockton.path,

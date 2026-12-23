@@ -11,6 +11,12 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#F7F4EE",
     theme_color: "#0B1F33",
+    // Long-press the home-screen icon for these.
+    shortcuts: [
+      { name: "Talk with Michelle", short_name: "Contact", url: "/contact" },
+      { name: "Calculators", url: "/tools" },
+      { name: "What is my home worth?", short_name: "Home value", url: "/home-value" },
+    ],
     icons: [
       { src: "/icon", sizes: "64x64", type: "image/png" },
       { src: "/apple-icon", sizes: "180x180", type: "image/png" },
