@@ -34,9 +34,19 @@ function asSourcePage(value: string) {
   return value.startsWith("/") && !value.startsWith("//") ? value : "/";
 }
 
-// Only reached when the lead could be neither stored nor emailed.
-function unavailableMessage() {
-  return `Something went wrong on our end. Please call Michelle at ${site.phone} or email ${site.email}.`;
+// Only reached when the lead could be neither stored nor emailed. Nothing the
+// person typed is lost: the form offers their finished message as an email
+// or a text from their own phone.
+const HANDOFF_MESSAGE =
+  "This form can't send right now, but your message is ready. Send it to Michelle from your own email or as a text:";
+
+function handoff(subject: string, lines: (string | null | undefined | false)[]) {
+  const body = lines.filter(Boolean).join("\n");
+  return {
+    mailto: `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    // "?&body=" is the form both iPhone and Android accept.
+    sms: `sms:${site.phoneTel}?&body=${encodeURIComponent(body.slice(0, 600))}`,
+  };
 }
 
 async function userAgent() {
@@ -182,7 +192,24 @@ export async function submitLead(_prev: FormState, form: FormData): Promise<Form
   });
 
   if (!stored && !emailed) {
-    return { ok: false, message: unavailableMessage(), values };
+    return {
+      ok: false,
+      message: HANDOFF_MESSAGE,
+      values,
+      handoff: handoff(`${subjectByKind[kind]} from ${values.name}`, [
+        `Hi Michelle, this is ${values.name}.`,
+        purpose && `I'm interested in: ${purpose.label}`,
+        values.town && `Town: ${values.town}`,
+        market && `Area: ${marketLabel[market]}`,
+        timing && `Timing: ${timing.label}`,
+        listing && `About: ${listing.address}`,
+        values.notes && `\n${values.notes}`,
+        "",
+        values.phone && `My phone: ${values.phone}`,
+        values.email && `My email: ${values.email}`,
+        consent && "Please add me to your market update.",
+      ]),
+    };
   }
 
   // CRM handoff and a quick confirmation to the person. Neither can fail
@@ -267,7 +294,18 @@ export async function subscribe(_prev: FormState, form: FormData): Promise<FormS
     ],
   });
 
-  if (!stored && !emailed) return { ok: false, message: unavailableMessage(), values };
+  if (!stored && !emailed) {
+    return {
+      ok: false,
+      message: HANDOFF_MESSAGE,
+      values,
+      handoff: handoff("Market update sign-up", [
+        "Hi Michelle, please add me to your market update.",
+        `My email: ${values.email}`,
+        values.name && `My name: ${values.name}`,
+      ]),
+    };
+  }
 
   redirect("/thank-you?from=letter");
 }

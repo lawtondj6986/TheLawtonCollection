@@ -7,6 +7,9 @@ export type FormState = {
   message?: string;
   errors?: Partial<Record<string, string>>;
   values?: Record<string, string>;
+  // Set when the site could not deliver the message itself: links that open
+  // the visitor's own email or text app with their message already written.
+  handoff?: { mailto: string; sms: string };
 };
 
 export const initialFormState: FormState = { ok: false };

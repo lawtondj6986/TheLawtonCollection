@@ -16,7 +16,7 @@ export function SubscribeForm({ source }: { source: string }) {
       <input type="hidden" name="source" value={source} />
       <Honeypot />
       <AttributionFields />
-      <FormMessage message={state.message} />
+      <FormMessage message={state.message} handoff={state.handoff} />
       <Field name="sub-email" label="Email" error={e.email}>
         {(f) => (
           <input

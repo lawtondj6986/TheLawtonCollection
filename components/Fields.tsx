@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { HONEYPOT } from "@/lib/forms";
 
@@ -57,12 +60,34 @@ export function Honeypot() {
   );
 }
 
-export function FormMessage({ message }: { message?: string }) {
+export function FormMessage({ message, handoff }: { message?: string; handoff?: { mailto: string; sms: string } }) {
+  // The message sits at the top of the form and the button at the bottom:
+  // bring the message on screen so the person sees what happened.
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (message) ref.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [message, handoff]);
+
   if (!message) return null;
+  if (handoff) {
+    return (
+      <div ref={ref} role="alert" className="border-l-2 border-brass bg-white px-4 py-4 text-base text-ink">
+        <p>{message}</p>
+        <p className="mt-3 flex flex-wrap gap-3">
+          <a href={handoff.mailto} className="inline-flex min-h-12 items-center bg-navy px-5 font-semibold text-salt">
+            Send as an email
+          </a>
+          <a href={handoff.sms} className="inline-flex min-h-12 items-center border border-navy px-5 font-semibold text-navy">
+            Send as a text
+          </a>
+        </p>
+      </div>
+    );
+  }
   return (
-    <p role="alert" className="border-l-2 border-[#9b2c2c] bg-white px-4 py-3 text-base text-[#7a1f1f]">
+    <div ref={ref} role="alert" className="border-l-2 border-[#9b2c2c] bg-white px-4 py-3 text-base text-[#7a1f1f]">
       {message}
-    </p>
+    </div>
   );
 }
 

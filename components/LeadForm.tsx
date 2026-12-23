@@ -53,7 +53,7 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
       <Honeypot />
       <AttributionFields />
 
-      <FormMessage message={state.message ?? e.form} />
+      <FormMessage message={state.message ?? e.form} handoff={state.handoff} />
 
       {kind === "contact" ? (
         <fieldset key={prefill ? "prefilled" : "blank"}>
