@@ -217,6 +217,9 @@ export default function HomePage() {
             <Link href="/how-it-works" className="text-lg font-semibold text-navy">
               <span className="border-b border-brass">See every step</span> <span aria-hidden>→</span>
             </Link>
+            <Link href="/tools" className="text-lg font-semibold text-navy">
+              <span className="border-b border-brass">Run the numbers</span> <span aria-hidden>→</span>
+            </Link>
           </div>
         </Container>
       </section>

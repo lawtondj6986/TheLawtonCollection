@@ -108,6 +108,11 @@ export function PlacePage({ place }: { place: Place }) {
                 How buying and selling works, step by step
               </Link>
             </p>
+            <p className="mt-2">
+              <a href={place.slug === "brockton" ? "/tools#multi" : "/tools"} className="link font-semibold">
+                {place.slug === "brockton" ? "Two- or three-family: would the rent help pay the mortgage?" : "Run the numbers with a calculator"}
+              </a>
+            </p>
           </section>
         </div>
 

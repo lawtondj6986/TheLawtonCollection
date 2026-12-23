@@ -47,6 +47,11 @@ export default function HomeValuePage() {
               See every step of selling a home
             </a>
           </p>
+          <p className="mt-2">
+            <a href="/tools#net" className="link font-semibold">
+              Work out what you would keep after the costs of selling
+            </a>
+          </p>
         </div>
 
         <div className="order-1 border border-line bg-white p-6 sm:p-8 md:order-2">

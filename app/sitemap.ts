@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/collection",
     "/home-value",
     "/how-it-works",
+    "/tools",
     "/fine-homes",
     "/contact",
     "/market-report",

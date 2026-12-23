@@ -12,11 +12,16 @@ export const metadata = pageMeta({
   path: "/how-it-works",
 });
 
-function Steps({ id, title, intro, steps }: { id: string; title: string; intro: string; steps: Step[] }) {
+function Steps({ id, title, intro, steps, tool }: { id: string; title: string; intro: string; steps: Step[]; tool: { href: string; label: string } }) {
   return (
     <section aria-labelledby={id} className="border border-line bg-white p-6 sm:p-9 print:border-0 print:p-0">
       <h2 id={id} className="text-[2.2rem] print:text-[17pt]">{title}</h2>
       <p className="mt-2 text-ink/90 print:mt-0.5 print:text-[9.5pt]">{intro}</p>
+      <p className="mt-3 print:hidden">
+        <a href={tool.href} className="link font-semibold">
+          {tool.label}
+        </a>
+      </p>
       <ol className="mt-8 space-y-7 print:mt-2 print:space-y-1.5">
         {steps.map((step, index) => (
           <li key={step.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 print:grid-cols-[1.4rem_minmax(0,1fr)] print:gap-x-1.5 print:break-inside-avoid">
@@ -58,8 +63,8 @@ export default function HowItWorksPage() {
       </PageHeader>
 
       <Container className="grid grid-cols-1 gap-8 lg:grid-cols-2 print:grid-cols-2 print:gap-6 print:px-0">
-        <Steps id="buying" title="Buying a home" intro="Especially helpful if it's your first." steps={buyingSteps} />
-        <Steps id="selling" title="Selling a home" intro="Including a parent's house or a longtime family home." steps={sellingSteps} />
+        <Steps id="buying" title="Buying a home" intro="Especially helpful if it's your first." steps={buyingSteps} tool={{ href: "/tools#afford", label: "See what you can afford" }} />
+        <Steps id="selling" title="Selling a home" intro="Including a parent's house or a longtime family home." steps={sellingSteps} tool={{ href: "/tools#net", label: "See what you would walk away with" }} />
       </Container>
 
       <Container className="mt-12 print:mt-4 print:px-0">

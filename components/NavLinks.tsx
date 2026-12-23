@@ -8,7 +8,7 @@ type Item = { href: string; label: string };
 export function NavLinks({ items }: { items: readonly Item[] }) {
   const pathname = usePathname();
   return (
-    <ul className="flex flex-wrap items-center gap-x-7 gap-y-1 lg:gap-x-9">
+    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:gap-x-8">
       {items.map((item) => {
         const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (

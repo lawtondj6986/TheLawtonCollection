@@ -35,6 +35,7 @@ export const nav = [
   { href: "/south-shore", label: "South Shore" },
   { href: "/collection", label: "Homes for sale" },
   { href: "/home-value", label: "Home value" },
+  { href: "/tools", label: "Calculators" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
