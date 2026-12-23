@@ -48,7 +48,10 @@ export default function ContactPage() {
       <Container className="grid grid-cols-1 gap-14 md:grid-cols-[minmax(0,1fr)_20rem] lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-20">
         <div>
           <section aria-labelledby="direct" className="mb-8 border-l-2 border-brass pl-5">
-            <h2 id="direct" className="text-[1.9rem]">Call or email. Michelle answers.</h2>
+            <div className="flex items-center gap-4">
+              <Headshot className="w-20 shrink-0 md:hidden" />
+              <h2 id="direct" className="text-[1.9rem]">Call or email. Michelle answers.</h2>
+            </div>
             <p className="mt-3 flex flex-col gap-1 text-lg sm:flex-row sm:flex-wrap sm:gap-x-8">
               <a href={telHref} className="link font-semibold select-text">
                 {site.phone}
@@ -62,7 +65,7 @@ export default function ContactPage() {
                 <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-none stroke-brass-deep" strokeWidth="1.8">
                   <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                <span className="border-b border-brass">Save Michelle&rsquo;s contact to your phone</span>
+                <span className="underline decoration-brass underline-offset-4">Save Michelle&rsquo;s contact to your phone</span>
               </a>
             </p>
           </section>
@@ -71,7 +74,7 @@ export default function ContactPage() {
           </div>
         </div>
         <aside aria-label="Michelle's card" className="space-y-8">
-          <figure className="flex items-center gap-5">
+          <figure className="hidden items-center gap-5 md:flex">
             <Headshot className="w-28 shrink-0" />
             <figcaption className="text-base text-ink/90">
               <span className="font-serif text-[1.6rem] leading-tight text-navy">{site.name}</span>

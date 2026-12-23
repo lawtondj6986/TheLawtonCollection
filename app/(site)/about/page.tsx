@@ -65,6 +65,17 @@ export default function AboutPage() {
           <p className="eyebrow">About Michelle</p>
           <h1 className="mt-4 text-[2.6rem] sm:text-6xl">{site.line}</h1>
           <Rule className="mt-7" />
+          {/* Phones: her photo comes before the story, not after it. */}
+          <figure className="mt-8 flex items-end gap-4 md:hidden">
+            <Headshot priority className="w-36 shrink-0" />
+            <figcaption className="pb-1 text-base text-ink/90">
+              <span className="font-semibold text-navy">{site.name}</span>
+              <br />
+              {site.title}
+              <br />
+              {site.brokerage}
+            </figcaption>
+          </figure>
           <div className="prose-quiet mt-8 max-w-2xl text-lg text-ink/90">
             <p>
               I grew up on the South Shore. I learned early that a house is usually the biggest thing a family will
@@ -147,7 +158,7 @@ export default function AboutPage() {
         </div>
 
         <aside aria-label="Michelle Lawton" className="space-y-8 md:pt-4">
-          <figure>
+          <figure className="hidden md:block">
             <Headshot priority className="w-full max-w-[16rem]" />
             <figcaption className="mt-3 text-base text-ink/90">
               <span className="font-semibold text-navy">{site.name}</span>
