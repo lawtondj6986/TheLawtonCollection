@@ -111,6 +111,12 @@
   .arrow { display: inline-block; margin-left: 0.3em; }
 }
 
+/* Pages cross-fade into one another, quickly. */
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.22s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
 /* Slim bar on computers: hidden until the header has scrolled away. */
 .sticky-bar { visibility: hidden; transform: translateY(-100%); }
 @keyframes bar-in {

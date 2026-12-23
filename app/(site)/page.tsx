@@ -376,7 +376,7 @@ function ShoreCard({
 }) {
   return (
     <Link href={href} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden bg-navy sm:aspect-[3/4] md:aspect-[4/5]">
+      <div className="relative aspect-[5/4] overflow-hidden bg-navy sm:aspect-[3/4] md:aspect-[4/5]">
         <Image
           src={image.src}
           alt={image.alt}

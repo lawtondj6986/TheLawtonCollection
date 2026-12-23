@@ -44,6 +44,7 @@ export function Photo({ src, alt, aspect = "aspect-[4/3]", className = "", prior
           sizes={sizes ?? "(min-width: 1024px) 50vw, 100vw"}
           className={`object-cover ${position}`}
         />
+        <span aria-hidden className="pointer-events-none absolute inset-2.5 border border-salt/35 print:hidden" />
       </div>
     );
   }

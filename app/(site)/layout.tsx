@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CallBar } from "@/components/CallBar";
@@ -10,7 +11,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <StickyBar />
       <main id="main" className="flex-1 pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
-        {children}
+        <ViewTransition>{children}</ViewTransition>
       </main>
       <Footer />
       <CallBar />
