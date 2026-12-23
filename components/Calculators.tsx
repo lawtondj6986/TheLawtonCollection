@@ -89,6 +89,11 @@ export function Calculators({ initial }: { initial?: string }) {
         <div>
           <h2 className="text-[2.1rem] sm:text-[2.4rem]">{calc.title}</h2>
           <p className="mt-3 text-ink/90">{calc.intro}</p>
+          {/* Phones: the answer sits here too, so it is visible while typing. */}
+          <p aria-hidden className="sticky top-0 z-10 mt-5 flex items-baseline justify-between gap-4 border-b-2 border-brass bg-navy px-4 py-3 text-salt lg:hidden">
+            <span className="text-base leading-snug">{results[0].label}</span>
+            <span className="font-serif text-[1.9rem] leading-none tabular-nums">{results[0].value}</span>
+          </p>
           <form className="mt-7 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
             {calc.fields.map((f) => {
               const id = `calc-${calc.id}-${f.key}`;
