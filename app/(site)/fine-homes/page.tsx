@@ -82,7 +82,7 @@ export default function FineHomesPage() {
             <h2 id="how" className="text-[2rem]">How Michelle handles it</h2>
             <ol className="mt-6 space-y-7">
               {steps.map((step, index) => (
-                <li key={step.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
+                <li key={step.title} className="grid grid-cols-[1.6rem_minmax(0,1fr)] gap-x-2.5 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-x-3">
                   <span aria-hidden className="font-serif text-[2rem] leading-none text-brass-deep">
                     {index + 1}
                   </span>

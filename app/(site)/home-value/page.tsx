@@ -28,7 +28,7 @@ export default function HomeValuePage() {
               ["She sees the house", "In person when possible. Most of what affects price can't be seen online."],
               ["You get a straight answer", "A fair price range, what would raise it, and what isn't worth the money. No pressure to sell."],
             ].map(([title, body], index) => (
-              <li key={title} className="flex gap-5">
+              <li key={title} className="grid grid-cols-[1.6rem_minmax(0,1fr)] gap-x-2.5 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-x-3">
                 <span className="font-serif text-[2rem] leading-none text-brass-deep">{index + 1}</span>
                 <div>
                   <h3 className="text-[1.5rem]">{title}</h3>
