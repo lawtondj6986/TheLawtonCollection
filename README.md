@@ -110,6 +110,17 @@ Read leads in the Supabase table editor, or export them to CSV.
 
 **What the forms were tested against**: the schema above loaded into Postgres 16 behind PostgREST (the API layer Supabase uses), with Supabase's `anon` and `service_role` roles. Contact, home value, town pages, and the market update all store correctly; the honeypot stores nothing; repeat sign-ups update one subscriber row; the anon key is refused by row level security; the rate limit stops a sixth submission from one IP within ten minutes.
 
+## Calculators (/tools)
+
+Four calculators, adapted from the Mullings Team client tools: monthly payment, what I can afford, what I keep when I sell, and two- or three-family rent.
+
+- **Math**: `lib/calc.ts`, pure functions with no imports. `npm test` runs `scripts/calc.test.mjs`; CI runs it on every push.
+- **Defaults are examples, not market data.** Change them in each calculator's `defaults`. The commission default (5%) is only a starting example; set it to whatever Michelle prefers.
+- **Deed excise**: $2.28 per $500 on the South Shore, $3.24 per $500 in Barnstable County, price rounded up to the next $500 (`DEED_EXCISE_PER_500`). Update there if the state or county changes the rate.
+- **Direct links**: `/tools#payment`, `#afford`, `#net`, `#multi`.
+- **Send to Michelle**: hands the numbers to the contact form through `sessionStorage`; the lead's source page records which calculator it came from.
+- **Not included, on purpose**: an automated home value estimate (the site promises none), a commercial lease calculator, and town price statistics.
+
 ## Print and share materials (docs/)
 
 - `docs/launch-kit.md`: posts, email, text, and tagged links.

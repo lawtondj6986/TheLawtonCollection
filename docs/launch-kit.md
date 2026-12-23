@@ -100,6 +100,20 @@ Send it from your own email, a few at a time, with the person's name. Personal b
 
 ---
 
+## 7b. A post about the calculators
+
+> Thinking about buying or selling and want to see the numbers first? I added four simple calculators to my site: your monthly payment, what you can afford, what you'd walk away with if you sell, and whether the rent on a two- or three-family would help pay the mortgage.
+>
+> No sign-up. Change a number and the answer updates.
+>
+> Michelle Lawton · CENTURY 21 North East · 508-942-1180
+
+Link: `https://www.thelawtoncollection.com/tools?utm_source=facebook&utm_medium=social&utm_campaign=calculators`
+
+For a seller-focused post, link straight to the selling calculator: `https://www.thelawtoncollection.com/tools?utm_source=facebook&utm_medium=social&utm_campaign=calculators#net`
+
+---
+
 ## 8. Put the link everywhere your name already is
 
 Do these once. Each one sends people to the site for years.
