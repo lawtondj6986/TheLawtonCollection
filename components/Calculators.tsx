@@ -1,0 +1,119 @@
+"use client";
+
+import { useState } from "react";
+import { calculators, getCalculator, type Field, type Values } from "@/lib/calc";
+
+const box =
+  "flex min-h-13 items-center border border-line bg-white focus-within:border-navy focus-within:outline-2 focus-within:outline-brass";
+const bare = "w-full min-w-0 bg-transparent px-3 py-3 text-[1.15rem] text-ink tabular-nums focus:outline-none";
+
+function Input({ id, field, value, onChange }: { id: string; field: Field; value: number | string; onChange: (v: number | string) => void }) {
+  if (field.kind === "select") {
+    return (
+      <div className={box}>
+        <select id={id} value={String(value)} onChange={(e) => onChange(e.target.value)} className={bare}>
+          {field.options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </div>
+    );
+  }
+  return (
+    <div className={box}>
+      {field.kind === "money" ? <span aria-hidden className="pl-3 text-[1.15rem] text-shingle-deep">$</span> : null}
+      <input
+        id={id}
+        type="number"
+        inputMode="decimal"
+        min={0}
+        step={field.step}
+        value={value === "" ? "" : Number(value)}
+        onChange={(e) => onChange(e.target.value === "" ? "" : Math.max(0, Number(e.target.value)))}
+        aria-describedby={field.hint ? `${id}-hint` : undefined}
+        className={bare}
+      />
+      {field.kind === "percent" ? <span aria-hidden className="pr-3 text-[1.15rem] text-shingle-deep">%</span> : null}
+    </div>
+  );
+}
+
+export function Calculators({ initial }: { initial?: string }) {
+  const [activeId, setActiveId] = useState(getCalculator(initial).id);
+  const [all, setAll] = useState<Record<string, Values>>(() => Object.fromEntries(calculators.map((c) => [c.id, c.defaults])));
+
+  const calc = getCalculator(activeId);
+  const v = all[calc.id];
+  const results = calc.compute(v);
+  const set = (key: string, value: number | string) => setAll((prev) => ({ ...prev, [calc.id]: { ...prev[calc.id], [key]: value } }));
+
+  return (
+    <div>
+      <div role="tablist" aria-label="Calculators" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+        {calculators.map((c) => {
+          const selected = c.id === calc.id;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              role="tab"
+              id={`calc-tab-${c.id}`}
+              aria-selected={selected}
+              aria-controls="calc-panel"
+              onClick={() => setActiveId(c.id)}
+              className={`min-h-14 border px-3 py-2 text-[1.05rem] leading-snug font-semibold ${
+                selected ? "border-navy bg-navy text-salt" : "border-line bg-white text-navy hover:border-navy"
+              }`}
+            >
+              {c.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div id="calc-panel" role="tabpanel" aria-labelledby={`calc-tab-${calc.id}`} className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <h2 className="text-[2.1rem] sm:text-[2.4rem]">{calc.title}</h2>
+          <p className="mt-3 text-ink/90">{calc.intro}</p>
+          <form className="mt-7 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+            {calc.fields.map((f) => {
+              const id = `calc-${calc.id}-${f.key}`;
+              return (
+                <div key={f.key} className={f.wide ? "sm:col-span-2" : ""}>
+                  <label htmlFor={id} className="block font-semibold text-navy">
+                    {f.label}
+                  </label>
+                  <div className="mt-1.5">
+                    <Input id={id} field={f} value={v[f.key]} onChange={(value) => set(f.key, value)} />
+                  </div>
+                  {f.hint ? (
+                    <p id={`${id}-hint`} className="mt-1 text-base text-shingle-deep">
+                      {f.hint}
+                    </p>
+                  ) : null}
+                </div>
+              );
+            })}
+          </form>
+        </div>
+
+        <div className="lg:sticky lg:top-6 lg:self-start">
+          <div className="border-t-2 border-brass bg-navy p-6 text-salt sm:p-9">
+            <dl aria-live="polite" className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+              {results.map((row) => (
+                <div key={row.label} className={`border-t border-brass/50 pt-4 ${row.primary ? "border-t-0 pt-0 sm:col-span-2" : ""}`}>
+                  <dt className={row.primary ? "text-[0.85rem] font-bold tracking-[0.14em] text-brass-light uppercase" : "text-base text-salt/85"}>{row.label}</dt>
+                  <dd className={`mt-1 font-serif leading-none tabular-nums ${row.primary ? "text-[3.2rem] sm:text-[4rem]" : "text-[2rem]"}`}>{row.value}</dd>
+                  {row.note ? <dd className="mt-1.5 text-base text-salt/75">{row.note}</dd> : null}
+                </div>
+              ))}
+            </dl>
+          </div>
+          <p className="mt-4 text-base text-shingle-deep">{calc.footnote}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
