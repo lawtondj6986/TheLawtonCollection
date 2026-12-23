@@ -38,7 +38,7 @@ export function FrameCard({
       <p className="mt-4 text-ink/90">{summary}</p>
       <p className="mt-3 font-semibold text-navy">
         <span className="border-b border-brass/70 group-hover:border-navy">Read the local note</span>
-        <span aria-hidden> →</span>
+        <span aria-hidden className="arrow"> →</span>
       </p>
     </Link>
   );
@@ -75,7 +75,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
         <p className="mt-3 line-clamp-3 text-base text-ink/90">{listing.description}</p>
         <p className="mt-4 font-semibold text-navy">
           <span className="border-b border-brass/70 group-hover:border-navy">See the house</span>
-          <span aria-hidden> →</span>
+          <span aria-hidden className="arrow"> →</span>
         </p>
       </div>
     </Link>

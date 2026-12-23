@@ -27,7 +27,7 @@ export default function CapeCodPage() {
       <Container>
         <h2 className="text-[2.2rem]">Falmouth</h2>
         <Rule className="mt-4" />
-        <div className="mt-8 grid gap-12 md:grid-cols-3 md:gap-6">
+        <div className="reveal-items mt-8 grid gap-12 md:grid-cols-3 md:gap-6">
           {villages.map((village) => (
             <FrameCard
               key={village.slug}
@@ -44,7 +44,7 @@ export default function CapeCodPage() {
       <Container className="mt-20">
         <h2 className="text-[2.2rem]">Mashpee, Bourne, and Barnstable</h2>
         <Rule className="mt-4" />
-        <div className="mt-8 grid gap-12 md:grid-cols-3 md:gap-6">
+        <div className="reveal-items mt-8 grid gap-12 md:grid-cols-3 md:gap-6">
           {capeTowns.map((town) => (
             <FrameCard
               key={town.slug}

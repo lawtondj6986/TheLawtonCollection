@@ -84,7 +84,7 @@ export default function HomePage() {
           <div className="order-2 flex items-center border-t border-brass/60 px-5 py-12 sm:px-8 sm:py-14 lg:order-1 lg:border-t-0 lg:border-r lg:px-14 xl:pl-[calc((100vw-72rem)/2+2rem)]">
             <HeroLockup />
           </div>
-          <div className="relative order-1 aspect-[3/2] lg:order-2 lg:aspect-auto">
+          <div className="relative order-1 aspect-[3/2] overflow-hidden lg:order-2 lg:aspect-auto">
             <Image
               src={images.hero.src}
               alt={images.hero.alt}
@@ -92,7 +92,7 @@ export default function HomePage() {
               preload
               fetchPriority="high"
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[50%_55%]"
+              className="settle object-cover object-[50%_55%]"
             />
             <LcBadge className="absolute right-4 bottom-4 w-14 sm:w-16" />
           </div>
@@ -119,14 +119,14 @@ export default function HomePage() {
 
       {/* Two shores, after public/brand/08-social-frame.jpg. Equal paths. */}
       <section aria-labelledby="two-shores" className="py-20 sm:py-24">
-        <Container className="reveal">
+        <Container>
           <div className="max-w-2xl">
             <p className="eyebrow">Two shores</p>
             <h2 id="two-shores" className="mt-3 text-4xl sm:text-5xl">
               Where are you buying or selling?
             </h2>
           </div>
-          <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-6">
+          <div className="reveal-items mt-12 grid gap-10 md:grid-cols-2 md:gap-6">
             <ShoreCard
               href="/cape-cod"
               caption="Cape Cod"
@@ -147,12 +147,12 @@ export default function HomePage() {
 
       <section aria-labelledby="paths" className="relative overflow-hidden bg-navy py-20 text-salt sm:py-24">
         <Monogram className="pointer-events-none absolute -right-10 -bottom-16 h-[28rem] w-auto text-salt/[0.04]" />
-        <Container className="relative reveal">
+        <Container className="relative">
           <p className="text-[0.85rem] font-bold tracking-[0.14em] text-brass-light uppercase">Start where you are</p>
           <h2 id="paths" className="mt-3 max-w-2xl text-4xl text-salt sm:text-5xl">
             Three kinds of help, one person to call.
           </h2>
-          <ul className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+          <ul className="reveal-items mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
             {[
               {
                 href: "/how-it-works#buying",
@@ -179,7 +179,7 @@ export default function HomePage() {
                   <p className="mt-3 flex-1 text-salt/85">{path.body}</p>
                   <p className="mt-5 font-semibold text-salt">
                     <span className="border-b border-brass group-hover:border-salt">{path.cta}</span>
-                    <span aria-hidden> →</span>
+                    <span aria-hidden className="arrow"> →</span>
                   </p>
                 </Link>
               </li>
@@ -207,7 +207,7 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <div className="mt-12 grid gap-10 md:grid-cols-3">
+          <div className="reveal-items mt-12 grid gap-10 md:grid-cols-3">
             {[
               {
                 title: "A straight answer on price",
@@ -345,7 +345,7 @@ function ShoreCard({
       <p className="mt-2 text-base text-shingle-deep sm:mt-4">{places.join(" · ")}</p>
       <p className="mt-2 font-semibold text-navy">
         <span className="border-b border-brass/70 group-hover:border-navy">Explore {caption === "Cape Cod" ? caption : `the ${caption}`}</span>
-        <span aria-hidden> →</span>
+        <span aria-hidden className="arrow"> →</span>
       </p>
     </Link>
   );

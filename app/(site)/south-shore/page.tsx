@@ -23,7 +23,7 @@ export default function SouthShorePage() {
       </PageHeader>
 
       <Container>
-        <div className="grid gap-12 md:grid-cols-2 md:gap-6">
+        <div className="reveal-items grid gap-12 md:grid-cols-2 md:gap-6">
           {[easton, brockton].map((place) => (
             <FrameCard
               key={place.slug}
@@ -38,7 +38,7 @@ export default function SouthShorePage() {
         </div>
       </Container>
 
-      <Container className="mt-20">
+      <Container className="reveal mt-20">
         <h2 className="text-[2.2rem]">Also in Greater Brockton</h2>
         <Rule className="mt-4" />
         <ul className="mt-8 grid gap-x-10 border-t border-line sm:grid-cols-2">
