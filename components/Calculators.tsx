@@ -96,7 +96,7 @@ export function Calculators() {
   // Hands the numbers to the contact form. Nothing is sent until the person
   // fills in their name and presses Send there.
   function sendToMichelle() {
-    const prefill: Prefill = { purpose: calc.purpose, notes: summarize(calc, v) };
+    const prefill: Prefill = { purpose: calc.purpose, notes: summarize(calc, v), from: `/tools#${calc.id}` };
     try {
       sessionStorage.setItem(PREFILL_KEY, JSON.stringify(prefill));
     } catch {}

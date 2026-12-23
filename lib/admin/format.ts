@@ -8,6 +8,22 @@ export const kindLabels: Record<string, string> = {
   listing: "Listing",
 };
 
+const calculatorNames: Record<string, string> = {
+  payment: "monthly payment",
+  afford: "what I can afford",
+  net: "selling",
+  multi: "two- or three-family",
+};
+
+/** What kind of lead this is, naming the calculator when it came from one. */
+export function leadKindLabel(lead: { kind: string; source_page: string }) {
+  if (lead.source_page.startsWith("/tools")) {
+    const name = calculatorNames[lead.source_page.split("#")[1] ?? ""];
+    return name ? `Calculator: ${name}` : "Calculator";
+  }
+  return kindLabels[lead.kind] ?? lead.kind;
+}
+
 export function whenLabel(iso: string) {
   return new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York",

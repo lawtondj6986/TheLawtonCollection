@@ -33,7 +33,10 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
       if (!raw) return;
       sessionStorage.removeItem(PREFILL_KEY);
       const data = JSON.parse(raw) as Prefill;
-      if (typeof data.notes === "string") setPrefill({ purpose: data.purpose, notes: data.notes.slice(0, 1800) });
+      if (typeof data.notes === "string") {
+        const from = typeof data.from === "string" && data.from.startsWith("/tools") ? data.from.slice(0, 40) : "/tools";
+        setPrefill({ purpose: data.purpose, notes: data.notes.slice(0, 1800), from });
+      }
     } catch {}
   }, [kind]);
 
@@ -44,7 +47,7 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
   return (
     <form action={action} noValidate className="relative space-y-5">
       <input type="hidden" name="kind" value={kind} />
-      <input type="hidden" name="source" value={source} />
+      <input type="hidden" name="source" value={prefill?.from ?? source} />
       {listing ? <input type="hidden" name="listing" value={listing} /> : null}
       {!askMarket && market ? <input type="hidden" name="market" value={market} /> : null}
       <Honeypot />

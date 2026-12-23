@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getLead, statusLabels, type LeadStatus } from "@/lib/admin/data";
-import { kindLabels, marketName, purposeName, sourceLabel, timingName, whenLabel } from "@/lib/admin/format";
+import { leadKindLabel, marketName, purposeName, sourceLabel, timingName, whenLabel } from "@/lib/admin/format";
 import { ContactButtons } from "@/components/admin/LeadCard";
 import { saveLeadNote, setLeadStatus } from "@/app/admin/actions";
 import { site } from "@/lib/site";
@@ -18,7 +18,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
 
   const facts: [string, string | null][] = [
     ["Received", whenLabel(lead.created_at)],
-    ["Kind", kindLabels[lead.kind] ?? lead.kind],
+    ["Kind", leadKindLabel(lead)],
     ["About", purposeName(lead.purpose)],
     ["Phone", lead.phone],
     ["Email", lead.email],

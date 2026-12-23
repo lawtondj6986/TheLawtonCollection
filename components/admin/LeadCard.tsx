@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Lead } from "@/lib/admin/data";
 import { statusLabels } from "@/lib/admin/data";
-import { kindLabels, marketName, smsHref, sourceLabel, telHref, whenLabel } from "@/lib/admin/format";
+import { leadKindLabel, marketName, smsHref, sourceLabel, telHref, whenLabel } from "@/lib/admin/format";
 
 const badge: Record<string, string> = {
   new: "bg-brass text-navy",
@@ -38,7 +38,7 @@ export function LeadCard({ lead }: { lead: Lead }) {
             {lead.name}
           </Link>
           <p className="mt-1 text-ink/90">
-            {kindLabels[lead.kind] ?? lead.kind}
+            {leadKindLabel(lead)}
             {place ? ` · ${place}` : ""}
           </p>
           <p className="mt-1 text-base text-shingle-deep">
