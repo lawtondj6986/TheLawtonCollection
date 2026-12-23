@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { calculators, getCalculator, PREFILL_KEY, summarize, type Field, type Prefill, type Values } from "@/lib/calc";
 
@@ -41,9 +41,50 @@ function Input({ id, field, value, onChange }: { id: string; field: Field; value
   );
 }
 
-export function Calculators({ initial }: { initial?: string }) {
-  const [activeId, setActiveId] = useState(getCalculator(initial).id);
+const STORE_KEY = "lc_calc";
+
+export function Calculators() {
+  const [activeId, setActiveId] = useState(calculators[0].id);
   const [all, setAll] = useState<Record<string, Values>>(() => Object.fromEntries(calculators.map((c) => [c.id, c.defaults])));
+  const ready = useRef(false);
+
+  // On arrival: open the calculator named in the link (/tools#net) and bring
+  // back anything typed earlier in this visit.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null") as Record<string, Values> | null;
+      if (saved) setAll((prev) => Object.fromEntries(calculators.map((c) => [c.id, { ...prev[c.id], ...(saved[c.id] ?? {}) }])));
+    } catch {}
+    const open = () => {
+      const id = window.location.hash.slice(1);
+      if (calculators.some((c) => c.id === id)) setActiveId(id);
+    };
+    open();
+    ready.current = true;
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
+
+  useEffect(() => {
+    if (!ready.current) return;
+    try {
+      sessionStorage.setItem(STORE_KEY, JSON.stringify(all));
+    } catch {}
+  }, [all]);
+
+  function choose(id: string) {
+    setActiveId(id);
+    window.history.replaceState(null, "", `#${id}`);
+  }
+
+  function onTabKey(event: React.KeyboardEvent, index: number) {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = calculators[(index + step + calculators.length) % calculators.length];
+    choose(next.id);
+    document.getElementById(`calc-tab-${next.id}`)?.focus();
+  }
 
   const calc = getCalculator(activeId);
   const v = all[calc.id];
@@ -64,7 +105,7 @@ export function Calculators({ initial }: { initial?: string }) {
   return (
     <div>
       <div role="tablist" aria-label="Calculators" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-        {calculators.map((c) => {
+        {calculators.map((c, index) => {
           const selected = c.id === calc.id;
           return (
             <button
@@ -74,7 +115,9 @@ export function Calculators({ initial }: { initial?: string }) {
               id={`calc-tab-${c.id}`}
               aria-selected={selected}
               aria-controls="calc-panel"
-              onClick={() => setActiveId(c.id)}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => choose(c.id)}
+              onKeyDown={(e) => onTabKey(e, index)}
               className={`min-h-14 border px-3 py-2 text-[1.05rem] leading-snug font-semibold ${
                 selected ? "border-navy bg-navy text-salt" : "border-line bg-white text-navy hover:border-navy"
               }`}
