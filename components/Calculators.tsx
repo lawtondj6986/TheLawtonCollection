@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { PrintButton } from "./PrintButton";
 import { calculators, getCalculator, PREFILL_KEY, summarize, type Field, type Prefill, type Values } from "@/lib/calc";
 
 const box =
@@ -104,7 +105,7 @@ export function Calculators() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Calculators" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+      <div role="tablist" aria-label="Calculators" className="grid grid-cols-2 gap-2 lg:grid-cols-4 print:hidden">
         {calculators.map((c, index) => {
           const selected = c.id === calc.id;
           return (
@@ -128,16 +129,16 @@ export function Calculators() {
         })}
       </div>
 
-      <div id="calc-panel" role="tabpanel" aria-labelledby={`calc-tab-${calc.id}`} className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
+      <div id="calc-panel" role="tabpanel" aria-labelledby={`calc-tab-${calc.id}`} className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14 print:mt-4 print:grid-cols-2 print:gap-8">
         <div>
-          <h2 className="text-[2.1rem] sm:text-[2.4rem]">{calc.title}</h2>
+          <h2 className="text-[2.1rem] sm:text-[2.4rem] print:text-[18pt]">{calc.title}</h2>
           <p className="mt-3 text-ink/90">{calc.intro}</p>
           {/* Phones: the answer sits here too, so it is visible while typing. */}
-          <p aria-hidden className="sticky top-0 z-10 mt-5 flex items-baseline justify-between gap-4 border-b-2 border-brass bg-navy px-4 py-3 text-salt lg:hidden">
+          <p aria-hidden className="sticky top-0 z-10 mt-5 flex items-baseline justify-between gap-4 border-b-2 border-brass bg-navy px-4 py-3 text-salt lg:hidden print:hidden">
             <span className="text-base leading-snug">{results[0].label}</span>
             <span className="font-serif text-[1.9rem] leading-none tabular-nums">{results[0].value}</span>
           </p>
-          <form className="mt-7 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+          <form className="mt-7 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2 print:mt-3 print:grid-cols-2 print:gap-y-2" onSubmit={(e) => e.preventDefault()}>
             {calc.fields.map((f) => {
               const id = `calc-${calc.id}-${f.key}`;
               return (
@@ -160,26 +161,29 @@ export function Calculators() {
         </div>
 
         <div className="lg:sticky lg:top-6 lg:self-start">
-          <div className="border-t-2 border-brass bg-navy p-6 text-salt sm:p-9">
+          <div className="border-t-2 border-brass bg-navy p-6 text-salt sm:p-9 print:border print:border-navy print:bg-white print:p-4 print:text-navy">
             <dl aria-live="polite" className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
               {results.map((row) => (
                 <div key={row.label} className={`border-t border-brass/50 pt-4 ${row.primary ? "border-t-0 pt-0 sm:col-span-2" : ""}`}>
-                  <dt className={row.primary ? "text-[0.85rem] font-bold tracking-[0.14em] text-brass-light uppercase" : "text-base text-salt/85"}>{row.label}</dt>
-                  <dd className={`mt-1 font-serif leading-none tabular-nums ${row.primary ? "text-[3.2rem] sm:text-[4rem]" : "text-[2rem]"}`}>{row.value}</dd>
-                  {row.note ? <dd className="mt-1.5 text-base text-salt/75">{row.note}</dd> : null}
+                  <dt className={row.primary ? "text-[0.85rem] font-bold tracking-[0.14em] text-brass-light uppercase print:text-navy" : "text-base text-salt/85 print:text-navy"}>{row.label}</dt>
+                  <dd className={`mt-1 font-serif leading-none tabular-nums ${row.primary ? "text-[3.2rem] sm:text-[4rem] print:text-[28pt]" : "text-[2rem] print:text-[16pt]"}`}>{row.value}</dd>
+                  {row.note ? <dd className="mt-1.5 text-base text-salt/75 print:text-ink">{row.note}</dd> : null}
                 </div>
               ))}
             </dl>
             <button
               type="button"
               onClick={sendToMichelle}
-              className="mt-8 inline-flex min-h-13 w-full items-center justify-center border border-brass px-6 text-[1.05rem] font-semibold text-salt hover:bg-salt hover:text-navy sm:w-auto"
+              className="mt-8 inline-flex min-h-13 w-full items-center justify-center border border-brass px-6 text-[1.05rem] font-semibold text-salt hover:bg-salt hover:text-navy sm:w-auto print:hidden"
             >
               Send these numbers to Michelle
             </button>
-            <p className="mt-3 text-base text-salt/75">You&rsquo;ll add your name on the next page. Nothing is sent until you press Send.</p>
+            <p className="mt-3 text-base text-salt/75 print:hidden">You&rsquo;ll add your name on the next page. Nothing is sent until you press Send.</p>
           </div>
-          <p className="mt-4 text-base text-shingle-deep">{calc.footnote}</p>
+          <p className="mt-4 text-base text-shingle-deep print:text-[9pt]">{calc.footnote}</p>
+          <div className="mt-5 print:hidden">
+            <PrintButton label="Print these numbers" />
+          </div>
         </div>
       </div>
     </div>
