@@ -1,4 +1,5 @@
-import { ButtonLink, Container, PageHeader } from "@/components/ui";
+import { Container, PageHeader } from "@/components/ui";
+import { LeadForm } from "@/components/LeadForm";
 import { site, telHref } from "@/lib/site";
 import { ListingCard } from "@/components/Cards";
 import { getListings } from "@/lib/listings";
@@ -37,17 +38,36 @@ export default function CollectionPage() {
             ))}
           </div>
         ) : (
-          <div className="max-w-2xl border border-line bg-white p-7 sm:p-10">
-            <p className="font-serif text-[1.9rem] leading-tight text-navy">New listings are on the way.</p>
-            <p className="mt-2 text-lg text-ink/90">
-              Some homes sell before they&rsquo;re ever listed. Tell Michelle what you&rsquo;re looking for and
-              she&rsquo;ll keep an eye out for you.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <ButtonLink href="/contact">Tell Michelle what you need</ButtonLink>
-              <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
-                or call {site.phone}
-              </a>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_27rem] lg:gap-20">
+            <div>
+              <h2 className="text-[2.2rem] leading-tight">New listings are on the way.</h2>
+              <p className="mt-3 max-w-xl text-lg text-ink/90">
+                Some homes sell before they&rsquo;re ever listed. Tell Michelle what you&rsquo;re looking for and
+                she&rsquo;ll keep an eye out for you.
+              </p>
+              <ul className="mt-6 space-y-3 text-ink/90">
+                {[
+                  "The town or towns you like",
+                  "How many bedrooms, and anything you can't do without",
+                  "A rough price range, if you have one",
+                ].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span aria-hidden className="mt-[0.7em] h-px w-5 shrink-0 bg-brass" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6">
+                <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
+                  or call {site.phone}
+                </a>
+              </p>
+            </div>
+            <div className="border border-line bg-white p-6 sm:p-8">
+              <h2 className="text-[1.9rem]">Tell Michelle what you&rsquo;re looking for</h2>
+              <div className="mt-6">
+                <LeadForm kind="contact" source="/collection" />
+              </div>
             </div>
           </div>
         )}

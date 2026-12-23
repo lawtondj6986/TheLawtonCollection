@@ -52,6 +52,21 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/start" className="text-salt/85 hover:text-salt hover:underline">
+                  Where do I start?
+                </Link>
+              </li>
+              <li>
+                <Link href="/checklists" className="text-salt/85 hover:text-salt hover:underline">
+                  Checklists
+                </Link>
+              </li>
+              <li>
+                <Link href="/glossary" className="text-salt/85 hover:text-salt hover:underline">
+                  What the words mean
+                </Link>
+              </li>
+              <li>
                 <Link href="/market-report" className="text-salt/85 hover:text-salt hover:underline">
                   Market update
                 </Link>

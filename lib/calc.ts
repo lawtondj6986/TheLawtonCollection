@@ -230,7 +230,7 @@ export function getCalculator(id: string | undefined) {
 
 /** Where the calculator hands its numbers to the contact form (browser session only). */
 export const PREFILL_KEY = "lc_prefill";
-export type Prefill = { purpose: "buying" | "selling"; notes: string; from: string };
+export type Prefill = { purpose: "buying" | "selling" | "both" | "question"; notes: string; from: string };
 
 /** Plain-text summary of one calculator's inputs and results. */
 export function summarize(calc: Calculator, v: Values): string {

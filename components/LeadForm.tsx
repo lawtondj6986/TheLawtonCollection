@@ -24,7 +24,7 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
   const v = state.values ?? {};
   const e = state.errors ?? {};
 
-  // Numbers handed over from the calculators page, if any.
+  // Numbers from the calculators, or answers from the Start here page, if any.
   const [prefill, setPrefill] = useState<Prefill | null>(null);
   useEffect(() => {
     if (kind !== "contact") return;
@@ -34,7 +34,7 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
       sessionStorage.removeItem(PREFILL_KEY);
       const data = JSON.parse(raw) as Prefill;
       if (typeof data.notes === "string") {
-        const from = typeof data.from === "string" && data.from.startsWith("/tools") ? data.from.slice(0, 40) : "/tools";
+        const from = typeof data.from === "string" && /^\/(tools|start)/.test(data.from) ? data.from.slice(0, 40) : "/tools";
         setPrefill({ purpose: data.purpose, notes: data.notes.slice(0, 1800), from });
       }
     } catch {}

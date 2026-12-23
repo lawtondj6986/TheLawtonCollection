@@ -143,7 +143,7 @@ export default function HomePage() {
       </section>
 
       {/* Two shores, after public/brand/08-social-frame.jpg. Equal paths. */}
-      <section aria-labelledby="two-shores" className="py-20 sm:py-24">
+      <section id="shores" aria-labelledby="two-shores" className="py-20 sm:py-24">
         <Container>
           <div className="max-w-2xl">
             <p className="eyebrow">Two shores</p>
@@ -177,6 +177,12 @@ export default function HomePage() {
           <h2 id="paths" className="mt-3 max-w-2xl text-4xl text-salt sm:text-5xl">
             Three kinds of help, one person to call.
           </h2>
+          <p className="mt-5">
+            <Link href="/start" className="group inline-flex min-h-11 items-center font-semibold text-salt">
+              <span className="border-b border-brass">Not sure? Answer three quick questions</span>
+              <span aria-hidden className="arrow"> →</span>
+            </Link>
+          </p>
           <ul className="reveal-items mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
             {[
               {

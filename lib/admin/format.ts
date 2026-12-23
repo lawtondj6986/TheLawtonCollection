@@ -21,6 +21,8 @@ export function leadKindLabel(lead: { kind: string; source_page: string }) {
     const name = calculatorNames[lead.source_page.split("#")[1] ?? ""];
     return name ? `Calculator: ${name}` : "Calculator";
   }
+  if (lead.source_page.startsWith("/start")) return "Start here answers";
+  if (lead.source_page.startsWith("/collection") && lead.kind === "contact") return "Buyer wish list";
   return kindLabels[lead.kind] ?? lead.kind;
 }
 

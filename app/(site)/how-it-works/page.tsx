@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container, PageHeader, ButtonLink } from "@/components/ui";
 import { buyingSteps, sellingSteps, type Step } from "@/content/steps";
 import { pageMeta } from "@/lib/metadata";
@@ -77,6 +78,12 @@ export default function HowItWorksPage() {
           <ButtonLink href="/contact">Talk with Michelle</ButtonLink>
           <PrintButton label="Print as a handout" />
           <ShareButton title={`How buying and selling works · ${site.name}`} />
+          <Link href="/checklists" className="font-semibold text-navy underline decoration-brass underline-offset-4">
+            Checklists
+          </Link>
+          <Link href="/glossary" className="font-semibold text-navy underline decoration-brass underline-offset-4">
+            What the words mean
+          </Link>
           <ButtonLink href="/home-value" variant="secondary">
             What is my home worth?
           </ButtonLink>
