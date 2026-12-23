@@ -63,9 +63,9 @@
 /* Sections ease in as they scroll into view. Only where the browser supports
    scroll-driven animation, and never for people who ask for reduced motion. */
 @keyframes rise {
-  /* Starts partly visible on purpose: if the animation never runs, nothing is hidden. */
-  from { opacity: 0.4; transform: translateY(1.25rem); }
-  to { opacity: 1; transform: none; }
+  /* Movement only, never a fade: text stays at full contrast at every moment. */
+  from { transform: translateY(2rem); }
+  to { transform: none; }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
