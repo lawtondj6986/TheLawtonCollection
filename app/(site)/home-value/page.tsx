@@ -19,8 +19,8 @@ export default function HomeValuePage() {
         </p>
       </PageHeader>
 
-      <Container className="grid grid-cols-1 gap-14 md:grid-cols-[minmax(0,1fr)_30rem] lg:gap-20">
-        <div className="order-2 md:order-1">
+      <Container className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-20">
+        <div className="order-2 lg:order-1">
           <h2 className="text-[2rem]">What happens next</h2>
           <ol className="mt-6 space-y-7">
             {[
@@ -54,7 +54,7 @@ export default function HomeValuePage() {
           </p>
         </div>
 
-        <div className="order-1 border border-line bg-white p-6 sm:p-8 md:order-2">
+        <div className="order-1 border border-line bg-white p-6 sm:p-8 lg:order-2">
           <h2 className="text-[1.9rem]">Ask Michelle what your house is worth</h2>
           <div className="mt-6">
             <LeadForm kind="valuation" source="/home-value" submitLabel="Send to Michelle" />

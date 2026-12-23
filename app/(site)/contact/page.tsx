@@ -45,11 +45,11 @@ export default function ContactPage() {
         </p>
       </PageHeader>
 
-      <Container className="grid grid-cols-1 gap-14 md:grid-cols-[minmax(0,1fr)_20rem] lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-20">
+      <Container className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-20">
         <div>
           <section aria-labelledby="direct" className="mb-8 border-l-2 border-brass pl-5">
             <div className="flex items-center gap-4">
-              <Headshot className="w-20 shrink-0 md:hidden" />
+              <Headshot className="w-20 shrink-0 lg:hidden" />
               <h2 id="direct" className="text-[1.9rem]">Call or email. Michelle answers.</h2>
             </div>
             <p className="mt-3 flex flex-col gap-1 text-lg sm:flex-row sm:flex-wrap sm:gap-x-8">
@@ -74,7 +74,7 @@ export default function ContactPage() {
           </div>
         </div>
         <aside aria-label="Michelle's card" className="space-y-8">
-          <figure className="hidden items-center gap-5 md:flex">
+          <figure className="hidden items-center gap-5 lg:flex">
             <Headshot className="w-28 shrink-0" />
             <figcaption className="text-base text-ink/90">
               <span className="font-serif text-[1.6rem] leading-tight text-navy">{site.name}</span>

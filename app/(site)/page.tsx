@@ -335,9 +335,9 @@ function ShoreCard({
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
         />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-navy/90 via-navy/45 to-transparent sm:h-3/5" />
-        <div className="absolute inset-x-0 bottom-0 p-5 pr-24 sm:p-8 sm:pr-32">
+        <div className="absolute inset-x-0 bottom-0 p-5 pr-24 sm:p-8 sm:pr-32 md:p-6 md:pr-28 lg:p-8 lg:pr-32">
           <span aria-hidden className="block h-px w-14 bg-brass-light" />
-          <h3 className="mt-3 text-[2.3rem] leading-none whitespace-nowrap text-salt sm:mt-4 sm:text-[3.1rem]">{caption}</h3>
+          <h3 className="mt-3 text-[1.7rem] leading-none whitespace-nowrap text-salt min-[380px]:text-[2.3rem] sm:mt-4 sm:text-[3.1rem] md:text-[2.3rem] lg:text-[3.1rem]">{caption}</h3>
           <p className="mt-2.5 hidden text-[1.1rem] leading-snug text-salt sm:block">{kind}</p>
         </div>
       </div>
