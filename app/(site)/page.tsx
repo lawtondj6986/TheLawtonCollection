@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container, ButtonLink, Rule } from "@/components/ui";
+import { awards, designations } from "@/content/credentials";
 import { Monogram } from "@/components/Monogram";
 import { LcBadge } from "@/components/LcBadge";
 import { ListingCard } from "@/components/Cards";
@@ -94,7 +95,8 @@ export default function HomePage() {
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="settle object-cover object-[50%_55%]"
             />
-            <LcBadge className="absolute right-4 bottom-4 w-14 sm:w-16" />
+            <span aria-hidden className="pointer-events-none absolute inset-3 border border-salt/35 sm:inset-4" />
+            <LcBadge className="absolute right-6 bottom-6 w-14 sm:right-8 sm:bottom-8 sm:w-16" />
           </div>
         </div>
       </section>
@@ -238,7 +240,8 @@ export default function HomePage() {
           <h2 id="answers" className="mt-3 max-w-2xl text-4xl sm:text-5xl">
             Questions people ask before they call
           </h2>
-          <div className="mt-10 max-w-3xl border-b border-line">
+          <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-16">
+          <div className="border-b border-line lg:self-start">
             {faq.map((item, index) => (
               <details key={item.q} open={index === 0} className="group border-t border-line">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 [&::-webkit-details-marker]:hidden">
@@ -251,6 +254,8 @@ export default function HomePage() {
                 <p className="pb-6 pr-10 text-ink/90">{item.a}</p>
               </details>
             ))}
+          </div>
+          <InHerWords />
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href="/contact">Talk with Michelle</ButtonLink>
@@ -291,7 +296,14 @@ export default function HomePage() {
       ) : null}
 
       <section aria-labelledby="letter" className="pb-4">
-        <Container className="grid grid-cols-1 gap-10 border-t border-brass pt-16 md:grid-cols-2 md:items-center">
+        <Container>
+          <div aria-hidden className="flex items-center gap-5">
+            <span className="h-px flex-1 bg-brass/60" />
+            <Monogram className="h-9 w-auto text-brass" />
+            <span className="h-px flex-1 bg-brass/60" />
+          </div>
+        </Container>
+        <Container className="grid grid-cols-1 gap-10 pt-14 md:grid-cols-2 md:items-center">
           <div>
             <p className="eyebrow">Market update</p>
             <h2 id="letter" className="mt-3 text-4xl sm:text-5xl">
@@ -308,6 +320,44 @@ export default function HomePage() {
         </Container>
       </section>
     </>
+  );
+}
+
+// Michelle's own sentence from the About page, with the credentials on
+// her brokerage profile. Nothing here is invented.
+function InHerWords() {
+  return (
+    <figure className="relative bg-navy p-8 text-salt sm:p-10 lg:self-start">
+      <span aria-hidden className="pointer-events-none absolute inset-2.5 border border-brass/50" />
+      <div className="relative">
+        <span aria-hidden className="block font-serif text-[4.5rem] leading-[0.6] text-brass">&ldquo;</span>
+        <blockquote className="mt-3 font-serif text-[1.65rem] leading-snug text-salt italic">
+          A house is usually the biggest thing a family will ever buy. People deserve someone who will tell them
+          the truth about it.
+        </blockquote>
+        <figcaption className="mt-6">
+          <span className="block h-px w-12 bg-brass" />
+          <span className="mt-4 block font-serif text-[1.25rem] tracking-[0.12em] uppercase">{site.name}</span>
+          <span className="mt-1 block text-base text-salt/80">
+            {site.title}, {site.brokerage}
+          </span>
+        </figcaption>
+        <ul className="mt-6 space-y-1.5 border-t border-salt/20 pt-5 text-base text-salt/85">
+          <li className="font-semibold tracking-[0.14em] text-brass-light">
+            {designations.map((d) => d.short).join(" · ")}
+          </li>
+          {awards.map((award) => (
+            <li key={award.name}>
+              {award.name}, {award.years}
+            </li>
+          ))}
+        </ul>
+        <Link href="/about" className="group mt-6 inline-block font-semibold text-salt">
+          <span className="border-b border-brass">Meet Michelle</span>
+          <span aria-hidden className="arrow"> →</span>
+        </Link>
+      </div>
+    </figure>
   );
 }
 
@@ -335,6 +385,7 @@ function ShoreCard({
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
         />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-navy/90 via-navy/45 to-transparent sm:h-3/5" />
+        <span aria-hidden className="pointer-events-none absolute inset-3 border border-salt/35 transition-[inset] duration-500 ease-out group-hover:inset-4 motion-reduce:transition-none" />
         <div className="absolute inset-x-0 bottom-0 p-5 pr-24 sm:p-8 sm:pr-32 md:p-6 md:pr-28 lg:p-8 lg:pr-32">
           <span aria-hidden className="block h-px w-14 bg-brass-light" />
           <h3 className="mt-3 text-[1.7rem] leading-none whitespace-nowrap text-salt min-[380px]:text-[2.3rem] sm:mt-4 sm:text-[3.1rem] md:text-[2.3rem] lg:text-[3.1rem]">{caption}</h3>
