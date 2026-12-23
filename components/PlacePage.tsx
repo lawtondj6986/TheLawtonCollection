@@ -112,6 +112,11 @@ export function PlacePage({ place }: { place: Place }) {
                 {place.slug === "brockton" ? "Two- or three-family: would the rent help pay the mortgage?" : "Run the numbers with a calculator"}
               </a>
             </p>
+            <p className="mt-2">
+              <Link href="/glossary" className="link font-semibold">
+                What the words mean, in plain English
+              </Link>
+            </p>
           </section>
 
           <section aria-labelledby="nearby">

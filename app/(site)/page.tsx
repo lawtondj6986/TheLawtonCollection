@@ -301,6 +301,31 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <section aria-labelledby="guides" className="border-t border-line bg-sand/60 py-14 sm:py-16">
+        <Container>
+          <p className="eyebrow">Free to use</p>
+          <h2 id="guides" className="mt-3 text-[2.2rem] sm:text-[2.6rem]">Helpful before you ever call</h2>
+          <ul className="reveal-items mt-8 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+            {[
+              { href: "/start", title: "Where do I start?", note: "Three questions, then a short plan." },
+              { href: "/tools", title: "Calculators", note: "Payment, budget, and what you would keep." },
+              { href: "/checklists", title: "Checklists", note: "For sellers and buyers. Tick as you go." },
+              { href: "/glossary", title: "What the words mean", note: "Offer, P&S, Title 5, in plain English." },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="group block h-full border border-line bg-white p-4 transition-colors hover:border-navy sm:p-5">
+                  <span className="flex items-baseline justify-between gap-2 font-serif text-[1.25rem] leading-tight text-navy sm:text-[1.5rem]">
+                    {item.title}
+                    <span aria-hidden className="arrow font-sans text-base text-brass-deep">→</span>
+                  </span>
+                  <span className="mt-1.5 hidden text-base text-ink/90 sm:block">{item.note}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       {listings.length ? (
       <section aria-labelledby="collection" className="border-t border-line py-20 sm:py-24">
         <Container>
@@ -324,7 +349,7 @@ export default function HomePage() {
       </section>
       ) : null}
 
-      <section aria-labelledby="letter" className="pb-4">
+      <section aria-labelledby="letter" className="pt-16 pb-4 sm:pt-20">
         <Container>
           <div aria-hidden className="flex items-center gap-5">
             <span className="h-px flex-1 bg-brass/60" />

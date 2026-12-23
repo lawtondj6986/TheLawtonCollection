@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container, PageHeader, ButtonLink } from "@/components/ui";
 import { ShareButton } from "@/components/ShareButton";
+import { GlossaryList } from "@/components/GlossaryList";
 import { glossary, termId } from "@/content/glossary";
 import { pageMeta } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
@@ -52,17 +53,9 @@ export default function GlossaryPage() {
             );
           })}
         </nav>
-        <dl className="mt-8 max-w-3xl border-b border-line">
-          {glossary.map((t) => (
-            <div key={t.term} id={termId(t.term)} className="scroll-mt-24 border-t border-line py-6 target:bg-white target:px-4">
-              <dt className="font-serif text-[1.7rem] leading-tight text-navy">
-                {t.term}
-                {t.also ? <span className="ml-3 font-sans text-base text-shingle-deep">also: {t.also}</span> : null}
-              </dt>
-              <dd className="mt-2 text-[1.05rem] text-ink/90">{t.meaning}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-8">
+          <GlossaryList />
+        </div>
         <p className="mt-8 max-w-2xl text-base text-shingle-deep">
           This is general information, not legal or tax advice. Rules and rates change; your attorney and lender
           will confirm what applies to you.

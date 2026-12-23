@@ -35,6 +35,15 @@ export function Header() {
           towns={[
             { label: "Cape Cod", links: capePlaces.map((p) => ({ href: p.path, label: p.name })) },
             { label: "South Shore", links: southShorePlaces.map((p) => ({ href: p.path, label: p.name })) },
+            {
+              label: "Helpful",
+              links: [
+                { href: "/start", label: "Where do I start?" },
+                { href: "/how-it-works", label: "Every step" },
+                { href: "/checklists", label: "Checklists" },
+                { href: "/glossary", label: "What the words mean" },
+              ],
+            },
           ]}
           phone={site.phone}
           phoneHref={telHref}

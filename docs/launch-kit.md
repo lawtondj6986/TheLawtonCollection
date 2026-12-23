@@ -114,6 +114,15 @@ For a seller-focused post, link straight to the selling calculator: `https://www
 
 ---
 
+## 7c. A post about the checklists
+
+Short, useful, and easy to share. Works on Facebook or in a text to a client who just called.
+
+> Thinking about selling this spring? I put a short checklist on my website: the small things to do before you list, and what you need before the closing. Tick them off as you go.
+> www.thelawtoncollection.com/checklists
+>
+> There is one for buyers too, and a page that explains the words you will hear (Offer, P&S, Title 5) in plain English.
+
 ## 8. Put the link everywhere your name already is
 
 Do these once. Each one sends people to the site for years.

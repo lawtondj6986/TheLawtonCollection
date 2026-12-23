@@ -121,6 +121,14 @@ Four calculators, adapted from the Mullings Team client tools: monthly payment, 
 - **Send to Michelle**: hands the numbers to the contact form through `sessionStorage`; the lead's source page records which calculator it came from.
 - **Not included, on purpose**: an automated home value estimate (the site promises none), a commercial lease calculator, and town price statistics.
 
+## Guides (/start, /checklists, /glossary)
+
+- `/start`: three taps (what, where, when) lead to a short list of next steps. "Send these answers to Michelle" opens the contact form with the answers filled in; in the command center those leads read "Start here answers". The choices and the steps each one leads to are in `components/StartHere.tsx`.
+- `/checklists`: seller and buyer lists from `content/checklists.ts`. Ticks are kept in the visitor's own browser, never sent. The page prints on one sheet.
+- `/glossary`: plain-English meanings from `content/glossary.ts`, kept in alphabetical order. The deed tax rates there must match `lib/calc.ts`; `npm test` fails if they drift, or if a banned word slips into either file.
+- On How it works, the first glossary word in each step links to its meaning (`components/WithTerms.tsx`).
+- Homes for sale shows a wish-list form while there are no listings; those leads read "Buyer wish list".
+
 ## Print and share materials (docs/)
 
 - `docs/launch-kit.md`: posts, email, text, and tagged links.

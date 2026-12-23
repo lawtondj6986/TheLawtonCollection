@@ -41,6 +41,11 @@ export const glossary: Term[] = [
     meaning: "The fee paid to the real estate agents when a house sells. It is not set by law and can be negotiated.",
   },
   {
+    term: "Condo 6(d) certificate",
+    meaning:
+      "For a condominium: a signed statement from the condo association that the seller's fees are paid up. It is needed at closing.",
+  },
+  {
     term: "Contingency",
     meaning:
       "A condition written into your offer. If it isn't met by a set date, you can back out and get your deposit back. The two most common are the home inspection and the mortgage.",
@@ -136,11 +141,6 @@ export const glossary: Term[] = [
     term: "Rate lock",
     meaning:
       "A lender's promise to hold your interest rate for a set number of days while the loan is finished. Ask how long the lock lasts and what happens if closing runs late.",
-  },
-  {
-    term: "6(d) certificate",
-    meaning:
-      "For a condominium: a signed statement from the condo association that the seller's fees are paid up. It is needed at closing.",
   },
   {
     term: "Smoke and carbon monoxide certificate",

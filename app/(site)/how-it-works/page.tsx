@@ -5,6 +5,7 @@ import { pageMeta } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
 import { Monogram } from "@/components/Monogram";
 import { PrintButton } from "@/components/PrintButton";
+import { WithTerms } from "@/components/WithTerms";
 import { ShareButton } from "@/components/ShareButton";
 
 export const metadata = pageMeta({
@@ -32,7 +33,7 @@ function Steps({ id, title, intro, steps, tool }: { id: string; title: string; i
             </span>
             <div>
               <h3 className="text-[1.5rem] leading-tight print:text-[12pt]">{step.title}</h3>
-              <p className="mt-1 text-ink/90 print:mt-0 print:text-[10pt] print:leading-snug">{step.body}</p>
+              <p className="mt-1 text-ink/90 print:mt-0 print:text-[10pt] print:leading-snug"><WithTerms text={step.body} /></p>
             </div>
           </li>
         ))}

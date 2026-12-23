@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PREFILL_KEY, type Prefill } from "@/lib/calc";
 import { timings } from "@/lib/forms";
 
@@ -80,6 +80,19 @@ export function StartHere() {
   const areaLabel = areas.find((a) => a.value === area)?.label;
   const timingLabel = timings.find((t) => t.value === timing)?.label;
 
+  // After each answer, bring the next question to the top and tell screen
+  // readers. Skipped on first load so the page doesn't jump.
+  const top = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    top.current?.focus({ preventScroll: true });
+    top.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [step]);
+
   function back() {
     if (timing) setTiming(null);
     else if (area) setArea(null);
@@ -100,7 +113,7 @@ export function StartHere() {
   }
 
   return (
-    <div className="max-w-2xl">
+    <div ref={top} tabIndex={-1} className="max-w-2xl scroll-mt-28 outline-none">
       <p className="flex items-center gap-4 text-base text-shingle-deep" aria-live="polite">
         <span className="font-semibold text-navy">{step < 4 ? `Question ${step} of 3` : "Your next steps"}</span>
         <span aria-hidden className="flex flex-1 gap-1.5">

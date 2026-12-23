@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container, ButtonLink, Rule } from "@/components/ui";
 import { Monogram } from "@/components/Monogram";
 import { pageMeta } from "@/lib/metadata";
@@ -40,6 +41,26 @@ export default async function ThankYouPage({ searchParams }: { searchParams: Pro
         </a>
         <span className="text-ink/90"> so her number is there when she calls.</span>
       </p>
+      <div className="mx-auto mt-12 max-w-3xl border-t border-line pt-10">
+        <p className="eyebrow">While you wait</p>
+        <ul className="mt-5 grid gap-2.5 text-left sm:grid-cols-3">
+          {[
+            { href: "/tools", title: "Run the numbers", note: "Four simple calculators." },
+            { href: "/checklists", title: "Start a checklist", note: "Small things to do first." },
+            { href: "/glossary", title: "Learn the words", note: "Offer, P&S, Title 5, and more." },
+          ].map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="group block h-full border border-line bg-white p-5 hover:border-navy">
+                <span className="block font-serif text-[1.4rem] leading-tight text-navy">
+                  {item.title}
+                  <span aria-hidden className="arrow font-sans text-base text-brass-deep"> →</span>
+                </span>
+                <span className="mt-1 block text-base text-ink/90">{item.note}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="mt-10 flex flex-wrap justify-center gap-3">
         <ButtonLink href="/" variant="secondary">Back to home</ButtonLink>
         <ButtonLink href="/how-it-works" variant="secondary">How buying and selling works</ButtonLink>
