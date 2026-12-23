@@ -28,7 +28,8 @@ export const site = {
 
 export const telHref = `tel:${site.phoneTel}`;
 export const mailHref = `mailto:${site.email}`;
-export const smsHref = `sms:${site.phoneTel}`;
+// Starts the text for them, so Michelle knows where it came from.
+export const smsHref = `sms:${site.phoneTel}?&body=${encodeURIComponent("Hi Michelle, I found you on your website. ")}`;
 
 export const nav = [
   { href: "/cape-cod", label: "Cape Cod" },

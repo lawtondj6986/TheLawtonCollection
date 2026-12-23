@@ -29,9 +29,9 @@ export const metadata = {
 function HeroLockup() {
   return (
     <div className="text-salt">
-      <Monogram className="h-14 w-auto text-brass md:h-16" />
-      <span aria-hidden className="mt-5 block h-px w-20 bg-brass/80" />
-      <h1 className="mt-5 font-serif text-[1.85rem] leading-tight font-medium tracking-[0.08em] text-salt uppercase sm:text-[2.2rem] lg:text-[2.1rem] xl:text-[2.3rem]">
+      <Monogram className="hidden h-14 w-auto text-brass md:block md:h-16" />
+      <span aria-hidden className="mt-5 hidden h-px w-20 bg-brass/80 md:block" />
+      <h1 className="md:mt-5 font-serif text-[1.85rem] leading-tight font-medium tracking-[0.08em] text-salt uppercase sm:text-[2.2rem] lg:text-[2.1rem] xl:text-[2.3rem]">
         {site.name}
       </h1>
       <p className="mt-3 font-serif text-[1.6rem] leading-snug italic sm:text-[1.8rem]">{site.brand}</p>
@@ -82,7 +82,7 @@ export default function HomePage() {
           social frame reference); on phones the photo sits above the panel. */}
       <section aria-label="Introduction" className="bg-navy">
         <div className="grid lg:min-h-[34rem] lg:grid-cols-2">
-          <div className="order-2 flex items-center border-t border-brass/60 px-5 py-12 sm:px-8 sm:py-14 lg:order-1 lg:border-t-0 lg:border-r lg:px-14 xl:pl-[calc((100vw-72rem)/2+2rem)]">
+          <div className="order-2 flex items-center border-t border-brass/60 px-5 py-9 sm:px-8 sm:py-14 lg:order-1 lg:border-t-0 lg:border-r lg:px-14 xl:pl-[calc((100vw-72rem)/2+2rem)]">
             <HeroLockup />
           </div>
           <div className="relative order-1 aspect-[3/2] overflow-hidden lg:order-2 lg:aspect-auto">
@@ -113,9 +113,32 @@ export default function HomePage() {
               {site.title} with {site.brokerage}. Award-winning, and easy to reach.
             </p>
           </div>
-          <Link href="/home-value" className="shrink-0 font-semibold text-navy">
+          <Link href="/home-value" className="hidden shrink-0 font-semibold text-navy md:block">
             <span className="border-b border-brass">What is my home worth?</span> <span aria-hidden>→</span>
           </Link>
+        </Container>
+        {/* Phones: the four places people go most, one tap from the top. */}
+        <Container className="pb-7 md:hidden">
+          <nav aria-label="Quick links">
+            <ul className="grid grid-cols-2 gap-2.5">
+              {[
+                { href: "/cape-cod", label: "Cape Cod" },
+                { href: "/south-shore", label: "South Shore" },
+                { href: "/home-value", label: "Home value" },
+                { href: "/tools", label: "Calculators" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="group flex min-h-14 items-center justify-between gap-1 border border-line bg-white px-3.5 font-serif text-[1.2rem] leading-tight whitespace-nowrap text-navy max-[359px]:text-[1.05rem]"
+                  >
+                    {item.label}
+                    <span aria-hidden className="arrow font-sans text-base text-brass-deep">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </Container>
       </section>
 

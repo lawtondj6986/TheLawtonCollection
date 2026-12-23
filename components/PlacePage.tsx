@@ -31,41 +31,39 @@ export function PlacePage({ place }: { place: Place }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }}
       />
-      <Container className="pt-10 sm:pt-14">
-        <nav aria-label="Breadcrumb" className="text-base text-shingle-deep">
-          <Link href={parent.href} className="link">
-            {parent.label}
-          </Link>
-          <span aria-hidden className="mx-2">/</span>
-          <span aria-current="page">{place.name}</span>
-        </nav>
-        <p className="eyebrow mt-8">
-          {place.town === place.name ? marketLabel[place.market] : `${place.town} · ${marketLabel[place.market]}`}
-        </p>
-        <h1 className="mt-4 text-[2.8rem] sm:text-6xl">{place.name}</h1>
-        <Rule className="mt-7" />
-        <p className="mt-7 max-w-2xl text-lg text-ink/90">{place.summary}</p>
-      </Container>
-
-      <Container className="mt-10">
-        {image ? (
-          <Photo
-            src={image.src}
-            alt={image.alt}
-            position={image.position}
-            aspect="aspect-[16/9] md:aspect-[21/8]"
-            priority
-            sizes="(min-width: 1152px) 1152px, 100vw"
-          />
-        ) : (
-          <div className="flex items-center gap-6 border-b border-brass bg-navy px-6 py-8 sm:px-10">
-            <Monogram className="h-14 w-auto shrink-0 text-brass sm:h-20" />
-            <p className="font-serif text-[1.6rem] leading-tight text-salt sm:text-[2.2rem]">
-              {place.name} <span className="text-brass">·</span> {marketLabel[place.market]}
-            </p>
-          </div>
+      <div className="relative overflow-hidden border-b border-brass bg-navy">
+        {image ? null : (
+          <Monogram className="pointer-events-none absolute right-10 -bottom-14 hidden h-[19rem] w-auto text-salt/[0.05] md:block" />
         )}
-      </Container>
+        <Container className="relative grid items-center gap-10 pt-9 pb-12 sm:pt-12 sm:pb-16 md:grid-cols-[minmax(0,1fr)_21rem] lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16">
+          <div>
+            <nav aria-label="Breadcrumb" className="text-base text-salt/75">
+              <Link href={parent.href} className="text-salt underline decoration-brass underline-offset-4">
+                {parent.label}
+              </Link>
+              <span aria-hidden className="mx-2">/</span>
+              <span aria-current="page">{place.name}</span>
+            </nav>
+            <p className="mt-8 text-[0.85rem] font-bold tracking-[0.14em] text-brass-light uppercase">
+              {place.town === place.name ? marketLabel[place.market] : `${place.town} · ${marketLabel[place.market]}`}
+            </p>
+            <h1 className="mt-4 text-[2.8rem] text-salt sm:text-5xl lg:text-6xl">{place.name}</h1>
+            <span aria-hidden className="mt-7 block h-px w-14 bg-brass" />
+            <p className="mt-7 max-w-2xl text-lg text-salt/90">{place.summary}</p>
+          </div>
+          {/* Shown at a size the photograph can hold sharply. */}
+          {image ? (
+            <Photo
+              src={image.src}
+              alt={image.alt}
+              position={image.position}
+              aspect="aspect-[16/10] md:aspect-[4/3]"
+              priority
+              sizes="(min-width: 1024px) 26rem, (min-width: 768px) 21rem, 100vw"
+            />
+          ) : null}
+        </Container>
+      </div>
 
       <Container className="mt-14 grid gap-14 md:grid-cols-[minmax(0,1fr)_24rem] lg:grid-cols-[minmax(0,1fr)_27rem] lg:gap-20">
         <div className="reveal-items space-y-12">
