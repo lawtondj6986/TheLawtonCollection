@@ -17,6 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit
+      - name: Calculator math tests
+        run: npm test
       - run: npm run build
       - name: Start the site
         run: |

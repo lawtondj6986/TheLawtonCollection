@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "check": "node scripts/smoke.mjs"
+    "check": "node scripts/smoke.mjs",
+    "test": "node --test scripts/calc.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2",
