@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { calculators, getCalculator, type Field, type Values } from "@/lib/calc";
+import { useRouter } from "next/navigation";
+import { calculators, getCalculator, PREFILL_KEY, summarize, type Field, type Prefill, type Values } from "@/lib/calc";
 
 const box =
   "flex min-h-13 items-center border border-line bg-white focus-within:border-navy focus-within:outline-2 focus-within:outline-brass";
@@ -48,6 +49,17 @@ export function Calculators({ initial }: { initial?: string }) {
   const v = all[calc.id];
   const results = calc.compute(v);
   const set = (key: string, value: number | string) => setAll((prev) => ({ ...prev, [calc.id]: { ...prev[calc.id], [key]: value } }));
+  const router = useRouter();
+
+  // Hands the numbers to the contact form. Nothing is sent until the person
+  // fills in their name and presses Send there.
+  function sendToMichelle() {
+    const prefill: Prefill = { purpose: calc.purpose, notes: summarize(calc, v) };
+    try {
+      sessionStorage.setItem(PREFILL_KEY, JSON.stringify(prefill));
+    } catch {}
+    router.push("/contact#message");
+  }
 
   return (
     <div>
@@ -110,6 +122,14 @@ export function Calculators({ initial }: { initial?: string }) {
                 </div>
               ))}
             </dl>
+            <button
+              type="button"
+              onClick={sendToMichelle}
+              className="mt-8 inline-flex min-h-13 w-full items-center justify-center border border-brass px-6 text-[1.05rem] font-semibold text-salt hover:bg-salt hover:text-navy sm:w-auto"
+            >
+              Send these numbers to Michelle
+            </button>
+            <p className="mt-3 text-base text-salt/75">You&rsquo;ll add your name on the next page. Nothing is sent until you press Send.</p>
           </div>
           <p className="mt-4 text-base text-shingle-deep">{calc.footnote}</p>
         </div>

@@ -225,6 +225,10 @@ export function getCalculator(id: string | undefined) {
   return calculators.find((c) => c.id === id) ?? calculators[0];
 }
 
+/** Where the calculator hands its numbers to the contact form (browser session only). */
+export const PREFILL_KEY = "lc_prefill";
+export type Prefill = { purpose: "buying" | "selling"; notes: string };
+
 /** Plain-text summary of one calculator's inputs and results. */
 export function summarize(calc: Calculator, v: Values): string {
   const inputs = calc.fields.map((f) => {

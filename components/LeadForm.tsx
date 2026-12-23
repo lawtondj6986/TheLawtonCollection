@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { submitLead } from "@/app/actions";
 import { initialFormState, markets, purposes, timings, type LeadKind } from "@/lib/forms";
+import { PREFILL_KEY, type Prefill } from "@/lib/calc";
 import type { Market } from "@/content/places";
 import { Field, FormMessage, Honeypot, SubmitButton } from "./Fields";
 import { AttributionFields } from "./AttributionFields";
@@ -23,6 +24,19 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
   const v = state.values ?? {};
   const e = state.errors ?? {};
 
+  // Numbers handed over from the calculators page, if any.
+  const [prefill, setPrefill] = useState<Prefill | null>(null);
+  useEffect(() => {
+    if (kind !== "contact") return;
+    try {
+      const raw = sessionStorage.getItem(PREFILL_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(PREFILL_KEY);
+      const data = JSON.parse(raw) as Prefill;
+      if (typeof data.notes === "string") setPrefill({ purpose: data.purpose, notes: data.notes.slice(0, 1800) });
+    } catch {}
+  }, [kind]);
+
   const askMarket = kind === "valuation" || kind === "contact";
   const askTiming = kind === "valuation" || kind === "contact" || kind === "place";
   const askTown = kind !== "listing";
@@ -39,7 +53,7 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
       <FormMessage message={state.message ?? e.form} />
 
       {kind === "contact" ? (
-        <fieldset>
+        <fieldset key={prefill ? "prefilled" : "blank"}>
           <legend className="text-base font-semibold text-navy">What can Michelle help with?</legend>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {purposes.map((p) => (
@@ -51,7 +65,7 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
                   type="radio"
                   name="purpose"
                   value={p.value}
-                  defaultChecked={(v.purpose ?? "") === p.value}
+                  defaultChecked={(v.purpose ?? prefill?.purpose ?? "") === p.value}
                   className="accent-navy"
                 />
                 {p.label}
@@ -179,6 +193,12 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
         </fieldset>
       ) : null}
 
+      {prefill ? (
+        <p id="message" className="border-l-2 border-brass bg-salt px-4 py-3 text-base text-ink">
+          Your calculator numbers are in the box below. Add your name and how to reach you, and Michelle will go
+          over them with you.
+        </p>
+      ) : null}
       <Field
         name="notes"
         label={kind === "valuation" ? "Anything Michelle should know about the house?" : "Anything else?"}
@@ -187,10 +207,11 @@ export function LeadForm({ kind, source, market, listing, town, submitLabel = "S
       >
         {(f) => (
           <textarea
+            key={prefill ? "prefilled" : "blank"}
             id={f.id}
             name="notes"
-            rows={4}
-            defaultValue={v.notes}
+            rows={prefill ? 12 : 4}
+            defaultValue={v.notes ?? prefill?.notes}
             aria-describedby={f.describedBy}
             className={f.className}
           />
