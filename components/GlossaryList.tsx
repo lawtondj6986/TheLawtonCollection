@@ -7,9 +7,11 @@ import { glossary, termId } from "@/content/glossary";
 // scripts; typing in the box only narrows what is shown.
 export function GlossaryList() {
   const [query, setQuery] = useState("");
-  const q = query.trim().toLowerCase();
+  // Typed and printed apostrophes count as the same character.
+  const plain = (text: string) => text.toLowerCase().replace(/[’‘]/g, "'");
+  const q = plain(query.trim());
   const shown = q
-    ? glossary.filter((t) => `${t.term} ${t.also ?? ""} ${t.meaning}`.toLowerCase().includes(q))
+    ? glossary.filter((t) => plain(`${t.term} ${t.also ?? ""} ${t.meaning}`).includes(q))
     : glossary;
 
   return (
@@ -35,7 +37,7 @@ export function GlossaryList() {
           <div key={t.term} id={termId(t.term)} className="scroll-mt-24 border-t border-line py-6 target:bg-white target:px-4">
             <dt className="font-serif text-[1.7rem] leading-tight text-navy">
               {t.term}
-              {t.also ? <span className="ml-3 font-sans text-base text-shingle-deep">also: {t.also}</span> : null}
+              {t.also ? <>{" "}<span className="ml-2 font-sans text-base text-shingle-deep">also: {t.also}</span></> : null}
             </dt>
             <dd className="mt-2 text-[1.05rem] text-ink/90">{t.meaning}</dd>
           </div>

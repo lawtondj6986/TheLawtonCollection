@@ -12,7 +12,7 @@ export const metadata = pageMeta({
 const built = [
   "Every page works with a keyboard alone, and shows clearly where you are on the page.",
   "Text and background colors are checked for contrast, so words are easy to read.",
-  "You can make all the text bigger with the buttons below. Your browser's zoom works too, up to 200 percent and beyond.",
+  "You can make all the text bigger with the buttons below. Your browser’s zoom works too, up to 200 percent and beyond.",
   "Pages are labeled for screen readers: headings in order, forms with named fields, and photographs with descriptions.",
   "Motion is gentle and brief, and it turns off if your device is set to reduce motion.",
   "Buttons and links are large enough to tap comfortably on a phone.",

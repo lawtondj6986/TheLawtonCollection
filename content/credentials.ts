@@ -10,7 +10,7 @@ export const designations = [
   },
   {
     short: "ABR",
-    name: "Accredited Buyer's Representative",
+    name: "Accredited Buyer’s Representative",
     note: "Training in representing buyers, from the first showing through the closing.",
   },
   {

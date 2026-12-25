@@ -9,7 +9,7 @@ export const glossary: Term[] = [
   {
     term: "Appraisal",
     meaning:
-      "The lender's own opinion of what the house is worth, done by a licensed appraiser. If it comes in below your price, the lender may lend less.",
+      "The lender’s own opinion of what the house is worth, done by a licensed appraiser. If it comes in below your price, the lender may lend less.",
   },
   {
     term: "Assessed value",
@@ -22,7 +22,7 @@ export const glossary: Term[] = [
       "A town charge for an improvement that serves your street, such as a new sewer line. It is often paid off over years. Ask whether any balance is left before you buy or sell.",
   },
   {
-    term: "Buyer's agent",
+    term: "Buyer’s agent",
     meaning:
       "An agent who works for you, the buyer. You sign a short written agreement before you tour homes together. It says what the agent will do and how the agent is paid.",
   },
@@ -43,12 +43,12 @@ export const glossary: Term[] = [
   {
     term: "Condo 6(d) certificate",
     meaning:
-      "For a condominium: a signed statement from the condo association that the seller's fees are paid up. It is needed at closing.",
+      "For a condominium: a signed statement from the condo association that the seller’s fees are paid up. It is needed at closing.",
   },
   {
     term: "Contingency",
     meaning:
-      "A condition written into your offer. If it isn't met by a set date, you can back out and get your deposit back. The two most common are the home inspection and the mortgage.",
+      "A condition written into your offer. If it isn’t met by a set date, you can back out and get your deposit back. The two most common are the home inspection and the mortgage.",
   },
   {
     term: "Deed",
@@ -97,7 +97,7 @@ export const glossary: Term[] = [
   {
     term: "Mortgage commitment",
     meaning:
-      "The lender's final written promise to make your loan, after the appraisal and a full review of your finances. Your offer gives a date by which you need it.",
+      "The lender’s final written promise to make your loan, after the appraisal and a full review of your finances. Your offer gives a date by which you need it.",
   },
   {
     term: "Multi-family",
@@ -129,7 +129,7 @@ export const glossary: Term[] = [
   {
     term: "Property tax rate",
     meaning:
-      "What the town charges each year for every $1,000 of your home's assessed value. Each town sets its own rate, and it changes from year to year.",
+      "What the town charges each year for every $1,000 of your home’s assessed value. Each town sets its own rate, and it changes from year to year.",
   },
   {
     term: "Purchase and Sale Agreement",
@@ -140,7 +140,7 @@ export const glossary: Term[] = [
   {
     term: "Rate lock",
     meaning:
-      "A lender's promise to hold your interest rate for a set number of days while the loan is finished. Ask how long the lock lasts and what happens if closing runs late.",
+      "A lender’s promise to hold your interest rate for a set number of days while the loan is finished. Ask how long the lock lasts and what happens if closing runs late.",
   },
   {
     term: "Smoke and carbon monoxide certificate",

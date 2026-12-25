@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/metadata";
 export const metadata = pageMeta({
   title: "Market update",
   description:
-    "Michelle Lawton's market update for Cape Cod and the South Shore is being written now. Leave your email to get the first one.",
+    "Michelle Lawton’s market update for Cape Cod and the South Shore is being written now. Leave your email to get the first one.",
   path: "/market-report",
 });
 

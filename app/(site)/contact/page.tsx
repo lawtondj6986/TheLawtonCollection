@@ -73,7 +73,7 @@ export default function ContactPage() {
             <LeadForm kind="contact" source="/contact" />
           </div>
         </div>
-        <aside aria-label="Michelle's card" className="space-y-8">
+        <aside aria-label="Michelle’s card" className="space-y-8">
           <figure className="hidden items-center gap-5 lg:flex">
             <Headshot className="w-28 shrink-0" />
             <figcaption className="text-base text-ink/90">

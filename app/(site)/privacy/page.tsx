@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Privacy",
-  description: "How Michelle Lawton's website collects and uses the information you send.",
+  description: "How Michelle Lawton’s website collects and uses the information you send.",
   path: "/privacy",
 });
 

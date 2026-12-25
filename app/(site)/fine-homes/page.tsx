@@ -18,7 +18,7 @@ export const metadata = pageMeta({
 const steps = [
   {
     title: "A quiet first conversation",
-    body: "We talk before anything is listed, photographed, or shared. What you want, what you're worried about, and what the house means to your family all shape the plan.",
+    body: "We talk before anything is listed, photographed, or shared. What you want, what you’re worried about, and what the house means to your family all shape the plan.",
   },
   {
     title: "An honest price",
@@ -26,7 +26,7 @@ const steps = [
   },
   {
     title: "The house, prepared",
-    body: "Small things done well: repairs that pay for themselves, the yard and the approach, and nothing you don't need. Michelle brings in the right people and keeps the list short.",
+    body: "Small things done well: repairs that pay for themselves, the yard and the approach, and nothing you don’t need. Michelle brings in the right people and keeps the list short.",
   },
   {
     title: "Photography that respects the house",

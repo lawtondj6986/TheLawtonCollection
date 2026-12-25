@@ -41,11 +41,11 @@ export const buyingSteps: Step[] = [
 export const sellingSteps: Step[] = [
   {
     title: "Talk with Michelle",
-    body: "What your home is worth, what you'd walk away with, and when to sell. Free, and no pressure to list.",
+    body: "What your home is worth, what you’d walk away with, and when to sell. Free, and no pressure to list.",
   },
   {
     title: "Get the house ready",
-    body: "Michelle tells you which repairs are worth doing and which aren't worth your money.",
+    body: "Michelle tells you which repairs are worth doing and which aren’t worth your money.",
   },
   {
     title: "Paperwork Massachusetts requires",
@@ -61,7 +61,7 @@ export const sellingSteps: Step[] = [
   },
   {
     title: "Inspection and Purchase and Sale",
-    body: "The buyer's inspection, then the full contract, reviewed by attorneys.",
+    body: "The buyer’s inspection, then the full contract, reviewed by attorneys.",
   },
   {
     title: "Closing",

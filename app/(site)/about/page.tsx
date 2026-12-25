@@ -170,7 +170,7 @@ export default function AboutPage() {
         </aside>
       </Container>
 
-      <section aria-label="Michelle's card" className="border-t border-line bg-sand/60 py-16 sm:py-20">
+      <section aria-label="Michelle’s card" className="border-t border-line bg-sand/60 py-16 sm:py-20">
         <Container className="reveal">
           <FamilyCard />
         </Container>

@@ -16,8 +16,8 @@ const copy: Record<string, { title: string; body: string }> = {
     body: "She will reach out to set up a time to talk about the house. No automated estimate is coming; you will hear from a person.",
   },
   letter: {
-    title: "You're on the list.",
-    body: "The first market update is being written now. It will come to your inbox when it's ready, and you can stop it any time.",
+    title: "You’re on the list.",
+    body: "The first market update is being written now. It will come to your inbox when it’s ready, and you can stop it any time.",
   },
   default: {
     title: "Thank you. Your note reached Michelle.",

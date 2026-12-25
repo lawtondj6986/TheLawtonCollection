@@ -242,11 +242,11 @@ export default function HomePage() {
             {[
               {
                 title: "A straight answer on price",
-                body: "If your house needs work before it sells, Michelle will tell you. If it doesn't, she'll tell you that too.",
+                body: "If your house needs work before it sells, Michelle will tell you. If it doesn’t, she’ll tell you that too.",
               },
               {
                 title: "Your schedule, not hers",
-                body: "Nurses, firefighters, police officers, teachers: shifts don't stop for open houses. Early, late, and weekend showings are normal.",
+                body: "Nurses, firefighters, police officers, teachers: shifts don’t stop for open houses. Early, late, and weekend showings are normal.",
               },
               {
                 title: "One call for both shores",

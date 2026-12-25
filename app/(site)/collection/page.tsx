@@ -48,7 +48,7 @@ export default function CollectionPage() {
               <ul className="mt-6 space-y-3 text-ink/90">
                 {[
                   "The town or towns you like",
-                  "How many bedrooms, and anything you can't do without",
+                  "How many bedrooms, and anything you can’t do without",
                   "A rough price range, if you have one",
                 ].map((item) => (
                   <li key={item} className="flex gap-3">

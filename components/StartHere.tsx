@@ -11,10 +11,10 @@ type Area = "cape" | "south_shore" | "unsure";
 
 const goals: { value: Goal; label: string }[] = [
   { value: "first", label: "Buying my first home" },
-  { value: "buying", label: "Buying, and I've done it before" },
+  { value: "buying", label: "Buying, and I’ve done it before" },
   { value: "selling", label: "Selling my home" },
   { value: "both", label: "Selling one and buying another" },
-  { value: "family", label: "Handling a parent's or family home" },
+  { value: "family", label: "Handling a parent’s or family home" },
   { value: "looking", label: "Just looking for now" },
 ];
 
@@ -38,8 +38,8 @@ function nextSteps(goal: Goal, area: Area): Step[] {
   const sellSteps: Step = { href: "/how-it-works#selling", title: "See the steps of selling", note: "What happens, in order, and who does what." };
   const value: Step = { href: "/home-value", title: "Ask what your home is worth", note: "Michelle sees the house and gives you a straight answer. No online guess." };
   const net: Step = { href: "/tools#net", title: "Estimate what you would keep", note: "Sale price, less the mortgage and the costs of selling." };
-  const sellList: Step = { href: "/checklists#selling", title: "Start the seller's checklist", note: "Small things to do before you list." };
-  const buyList: Step = { href: "/checklists#buying", title: "Start the buyer's checklist", note: "What to gather before you look at a house." };
+  const sellList: Step = { href: "/checklists#selling", title: "Start the seller’s checklist", note: "Small things to do before you list." };
+  const buyList: Step = { href: "/checklists#buying", title: "Start the buyer’s checklist", note: "What to gather before you look at a house." };
 
   switch (goal) {
     case "first":
@@ -103,7 +103,7 @@ export function StartHere() {
     if (!goal) return;
     const prefill: Prefill = {
       purpose: purposeFor[goal],
-      notes: [`What I'm doing: ${goalLabel}`, `Where: ${areaLabel}`, `When: ${timingLabel}`].join("\n") + "\n\n",
+      notes: [`What I’m doing: ${goalLabel}`, `Where: ${areaLabel}`, `When: ${timingLabel}`].join("\n") + "\n\n",
       from: "/start",
     };
     try {

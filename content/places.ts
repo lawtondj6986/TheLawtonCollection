@@ -29,7 +29,7 @@ export const villages: Place[] = [
     town: "Falmouth",
     summary: "A working harbor village at the tip of Falmouth. The ferry and the science labs keep it busy all year.",
     localNote: [
-      "Woods Hole is a working village. The ferry runs to Martha's Vineyard, and the ocean science labs keep people here all year, not just in July.",
+      "Woods Hole is a working village. The ferry runs to Martha’s Vineyard, and the ocean science labs keep people here all year, not just in July.",
       "Houses sit close together on narrow streets. Many are older capes and shingled cottages that have been in the same family for years. A few look right out at the water.",
     ],
     forWhom: [
@@ -74,7 +74,7 @@ export const villages: Place[] = [
     summary: "An old village on Route 28A with its own harbor and library. People live here all year.",
     localNote: [
       "West Falmouth has a small village center: the library, a few shops, and neighbors who know each other. West Falmouth Harbor and Chapoquoit Beach are close by.",
-      "You'll find old colonials and capes along 28A, newer family homes on the side roads, and a few houses on the water.",
+      "You’ll find old colonials and capes along 28A, newer family homes on the side roads, and a few houses on the water.",
     ],
     forWhom: [
       "Families who want to live in a small village on the Cape all year",
@@ -103,7 +103,7 @@ export const brockton: Place = {
   forWhom: [
     "First-time buyers, including people who work shifts: nurses, firefighters, police officers, teachers",
     "Buyers who want to live in one unit and rent out the others",
-    "Families selling a parent's house or the house they grew up in",
+    "Families selling a parent’s house or the house they grew up in",
   ],
   askAbout: [
     "Loan programs for first-time buyers, and lenders who know them",
@@ -121,7 +121,7 @@ export const easton: Place = {
   summary: "North Easton and South Easton: old stone buildings, big yards, and room to breathe.",
   localNote: [
     "Easton is two villages in one town. North Easton has the old Ames shovel works, Stonehill College, and some of the best-known stone buildings in the state. South Easton is quieter and more spread out.",
-    "Many homes here sit on bigger lots than you'll find closer to Boston. Borderland State Park is on the town line, with trails and ponds for the whole family.",
+    "Many homes here sit on bigger lots than you’ll find closer to Boston. Borderland State Park is on the town line, with trails and ponds for the whole family.",
   ],
   forWhom: [
     "Families who want a bigger yard and a quieter street",
@@ -188,7 +188,7 @@ export const capeTowns: Place[] = [
     town: "Barnstable",
     summary: "Hyannis, Centerville, Osterville, Cotuit, Marstons Mills, and more. Seven villages, one town.",
     localNote: [
-      "Barnstable is the largest town on the Cape. Hyannis has Cape Cod Hospital, the airport, and the ferries to Nantucket and Martha's Vineyard. A lot of people who work on the Cape live here all year.",
+      "Barnstable is the largest town on the Cape. Hyannis has Cape Cod Hospital, the airport, and the ferries to Nantucket and Martha’s Vineyard. A lot of people who work on the Cape live here all year.",
       "The villages are very different from each other: Hyannis is busy, while Centerville, Osterville, Cotuit, Marstons Mills, West Barnstable, and Barnstable Village are quieter, with older homes and ponds.",
     ],
     forWhom: [

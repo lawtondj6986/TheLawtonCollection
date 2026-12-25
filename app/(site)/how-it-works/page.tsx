@@ -66,8 +66,8 @@ export default function HowItWorksPage() {
       </PageHeader>
 
       <Container className="grid grid-cols-1 gap-8 lg:grid-cols-2 print:grid-cols-2 print:gap-6 print:px-0">
-        <Steps id="buying" title="Buying a home" intro="Especially helpful if it's your first." steps={buyingSteps} tool={{ href: "/tools#afford", label: "See what you can afford" }} />
-        <Steps id="selling" title="Selling a home" intro="Including a parent's house or a longtime family home." steps={sellingSteps} tool={{ href: "/tools#net", label: "See what you would walk away with" }} />
+        <Steps id="buying" title="Buying a home" intro="Especially helpful if it’s your first." steps={buyingSteps} tool={{ href: "/tools#afford", label: "See what you can afford" }} />
+        <Steps id="selling" title="Selling a home" intro="Including a parent’s house or a longtime family home." steps={sellingSteps} tool={{ href: "/tools#net", label: "See what you would walk away with" }} />
       </Container>
 
       <Container className="mt-12 print:mt-4 print:px-0">
