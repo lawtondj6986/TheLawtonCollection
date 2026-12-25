@@ -74,3 +74,10 @@ test("money is formatted plainly", () => {
   assert.equal(usd(-50), "-$50");
   assert.equal(usd(NaN), "—");
 });
+
+test("interest over the whole loan is every payment minus the amount borrowed", () => {
+  const loan = 450000 * 0.9;
+  const expected = monthlyPayment(loan, 6.5, 30) * 360 - loan;
+  assert.equal(result("payment", {}, "Interest over the whole loan"), usd(expected));
+  assert.equal(result("payment", { down: 100 }, "Interest over the whole loan"), "$0");
+});

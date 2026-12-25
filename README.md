@@ -121,6 +121,14 @@ Four calculators, adapted from the Mullings Team client tools: monthly payment, 
 - **Send to Michelle**: hands the numbers to the contact form through `sessionStorage`; the lead's source page records which calculator it came from.
 - **Not included, on purpose**: an automated home value estimate (the site promises none), a commercial lease calculator, and town price statistics.
 
+## Accessibility
+
+- Built toward WCAG 2.2 AA. `/accessibility` says so in plain words and tells people how to reach Michelle if something gets in their way. It also says the site has not had a formal outside audit; keep that sentence true.
+- Text size: `components/TextSize.tsx` (footer, phone menu, and the accessibility page) sets `data-text` on `<html>`; the sizes are in `app/globals.css`, and a one-line script in `app/layout.tsx` applies the saved choice before the page paints.
+- Calculator fields are text boxes with - and + buttons, not number spinners, so the scroll wheel cannot change a value and commas show while reading. Screen readers hear one line with the main answer after typing stops.
+- "Share a link to these numbers" puts the values in the address (`/tools?c=payment&price=...`). Only numbers and the listed choices are read back from a link.
+- High-contrast mode (Windows) and reduced motion are handled in `app/globals.css`. Motion that starts by itself stays under five seconds.
+
 ## Guides (/start, /checklists, /glossary)
 
 - `/start`: three taps (what, where, when) lead to a short list of next steps. "Send these answers to Michelle" opens the contact form with the answers filled in; in the command center those leads read "Start here answers". The choices and the steps each one leads to are in `components/StartHere.tsx`.

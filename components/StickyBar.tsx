@@ -8,7 +8,7 @@ import { site, telHref } from "@/lib/site";
 // none, the bar simply never shows. Phones use the call bar instead.
 export function StickyBar() {
   return (
-    <div className="sticky-bar fixed inset-x-0 top-0 z-40 hidden border-b border-brass bg-navy text-salt md:block print:hidden">
+    <nav aria-label="Michelle Lawton, quick contact" className="sticky-bar fixed inset-x-0 top-0 z-40 hidden border-b border-brass bg-navy text-salt md:block print:hidden">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-8 py-2.5">
         <Link href="/" className="flex items-center gap-3" aria-label={`${site.name}, home`}>
           <Monogram className="h-8 w-auto text-brass" />
@@ -26,6 +26,6 @@ export function StickyBar() {
           </Link>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }

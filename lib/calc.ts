@@ -118,6 +118,7 @@ export const calculators: Calculator[] = [
         { label: "Tax and insurance", value: usd(taxIns + num(v, "pmi")), note: "per month" },
         { label: "Loan amount", value: usd(loan), note: `${usd(price - loan)} down` },
         { label: "Cash needed at closing", value: usd(price - loan + num(v, "closing")), note: "down payment plus closing costs" },
+        { label: "Interest over the whole loan", value: usd(Math.max(0, pi * num(v, "term") * 12 - loan)), note: "if you keep the loan the full term" },
       ];
     },
     footnote: `${general} With less than 20% down, most loans add mortgage insurance; ask your lender for the monthly amount and enter it. Closing costs vary by lender and loan, and some first-time buyer programs help with them.`,

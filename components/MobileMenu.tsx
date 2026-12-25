@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { TextSize } from "./TextSize";
 
 type Item = { href: string; label: string };
 
@@ -91,6 +92,9 @@ export function MobileMenu({ items, towns, phone, phoneHref, email, emailHref }:
           <a href="/michelle-lawton.vcf" download className="block py-1.5 text-[1.02rem] text-navy underline decoration-brass underline-offset-4">
             Save Michelle&rsquo;s contact
           </a>
+        </div>
+        <div className="mt-3 border-t border-line pt-4">
+          <TextSize tone="light" />
         </div>
         <Link
           href="/contact"

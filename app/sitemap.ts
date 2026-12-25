@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/market-report",
     "/privacy",
+    "/accessibility",
     ...allPlaces.map((place) => place.path),
     ...getListings()
       .filter((listing) => !listing.sample)

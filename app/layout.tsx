@@ -66,7 +66,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${sourceSans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${cormorant.variable} ${sourceSans.variable}`}>
+      <head>
+        {/* Applies the reader's saved text size before the page paints. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("lc_text");if(t==="large"||t==="larger")document.documentElement.dataset.text=t}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <StructuredData />
         <Attribution />

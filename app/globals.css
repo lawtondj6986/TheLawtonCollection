@@ -96,7 +96,8 @@
   to { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .settle { animation: settle 14s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+  /* Under five seconds: motion that starts by itself must be brief. */
+  .settle { animation: settle 4.5s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
   details[open] > summary ~ * { animation: fade-in 0.3s ease-out both; }
   .arrow { display: inline-block; margin-left: 0.3em; transition: transform 0.25s ease-out; }
   .group:hover .arrow, .group:focus-visible .arrow { transform: translateX(0.3rem); }
@@ -109,6 +110,28 @@
 
 @media (prefers-reduced-motion: reduce) {
   .arrow { display: inline-block; margin-left: 0.3em; }
+}
+
+/* The reader's own text size (components/TextSize.tsx). */
+html[data-text="large"] { font-size: 118%; }
+html[data-text="larger"] { font-size: 131%; }
+/* Bigger words need room to wrap. */
+html[data-text] :is(h1, h2, h3).whitespace-nowrap { white-space: normal; }
+
+/* Windows high-contrast mode drops background colors, so states that are
+   shown only by a fill need another signal. */
+@media (forced-colors: active) {
+  [role="tab"][aria-selected="true"],
+  [aria-pressed="true"],
+  [aria-current="page"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  a[class*="bg-navy"], button[class*="bg-navy"], a[class*="bg-salt"], button[class*="bg-salt"] {
+    border: 2px solid ButtonText;
+  }
 }
 
 /* Pages cross-fade into one another, quickly. */

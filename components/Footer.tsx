@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "./ui";
 import { Monogram } from "./Monogram";
 import { mailHref, nav, site, telHref } from "@/lib/site";
+import { TextSize } from "./TextSize";
 import { capePlaces, southShorePlaces, southShoreTowns } from "@/content/places";
 
 // Footer brand block uses the yard-sign proportion from
@@ -167,6 +168,9 @@ export function Footer() {
             </p>
             {site.license ? <p>Massachusetts license {site.license}</p> : null}
             <p>Each CENTURY 21 office is independently owned and operated. Equal Housing Opportunity.</p>
+            <div className="pt-3">
+              <TextSize />
+            </div>
           </div>
           <div className="space-y-1.5 md:text-right">
             <p>
@@ -174,7 +178,8 @@ export function Footer() {
               <Link href="/contact" className="underline hover:text-salt">send a note</Link>.
             </p>
             <p>
-              <Link href="/privacy" className="underline hover:text-salt">Privacy</Link> · © {year} {site.brand}
+              <Link href="/privacy" className="underline hover:text-salt">Privacy</Link> ·{" "}
+              <Link href="/accessibility" className="underline hover:text-salt">Accessibility</Link> · © {year} {site.brand}
             </p>
           </div>
         </Container>
