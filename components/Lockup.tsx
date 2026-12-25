@@ -10,7 +10,7 @@ export function Lockup() {
   return (
     <Link
       href="/"
-      className="inline-flex min-w-0 items-center gap-2.5 sm:gap-5"
+      className="inline-flex min-h-11 min-w-0 items-center gap-2.5 sm:gap-5"
     >
       <Monogram className="h-9 w-auto shrink-0 text-navy sm:h-[4.8rem]" />
       <span className="flex min-w-0 flex-col items-start">

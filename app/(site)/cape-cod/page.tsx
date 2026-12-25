@@ -77,7 +77,7 @@ export default function CapeCodPage() {
             <ButtonLink href="/contact" variant="light">
               Talk with Michelle
             </ButtonLink>
-            <a href={`tel:${site.phoneTel}`} className="font-semibold text-salt underline decoration-brass underline-offset-4">
+            <a href={`tel:${site.phoneTel}`} className="tap font-semibold text-salt underline decoration-brass underline-offset-4">
               or call {site.phone}
             </a>
           </div>

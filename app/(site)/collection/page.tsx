@@ -58,7 +58,7 @@ export default function CollectionPage() {
                 ))}
               </ul>
               <p className="mt-6">
-                <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
+                <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4 tap">
                   or call {site.phone}
                 </a>
               </p>

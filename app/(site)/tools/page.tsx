@@ -42,7 +42,7 @@ export default function ToolsPage() {
       <Container className="mt-14 print:hidden">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8">
           <ButtonLink href="/contact">Talk with Michelle</ButtonLink>
-          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
+          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4 tap">
             or call {site.phone}
           </a>
           <ShareButton title={`Calculators · ${site.name}`} label="Share these calculators" />

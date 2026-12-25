@@ -38,7 +38,7 @@ export function PlacePage({ place }: { place: Place }) {
         <Container className="relative grid items-center gap-10 pt-9 pb-12 sm:pt-12 sm:pb-16 md:grid-cols-[minmax(0,1fr)_21rem] lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16">
           <div>
             <nav aria-label="Breadcrumb" className="text-base text-salt/75">
-              <Link href={parent.href} className="text-salt underline decoration-brass underline-offset-4">
+              <Link href={parent.href} className="tap text-salt underline decoration-brass underline-offset-4">
                 {parent.label}
               </Link>
               <span aria-hidden className="mx-2">/</span>

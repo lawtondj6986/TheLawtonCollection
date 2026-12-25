@@ -52,11 +52,11 @@ export default function ContactPage() {
               <Headshot className="w-20 shrink-0 lg:hidden" />
               <h2 id="direct" className="text-[1.9rem]">Call or email. Michelle answers.</h2>
             </div>
-            <p className="mt-3 flex flex-col gap-1 text-lg sm:flex-row sm:flex-wrap sm:gap-x-8">
-              <a href={telHref} className="link font-semibold select-text">
+            <p className="mt-2 flex flex-col text-lg sm:flex-row sm:flex-wrap sm:gap-x-8">
+              <a href={telHref} className="link tap font-semibold select-text">
                 {site.phone}
               </a>
-              <a href={mailHref} className="link break-all select-text">
+              <a href={mailHref} className="link tap break-all select-text">
                 {site.email}
               </a>
             </p>

@@ -58,7 +58,7 @@ export default function SouthShorePage() {
           <ButtonLink href="/home-value" variant="secondary">
             What is my home worth?
           </ButtonLink>
-          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
+          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4 tap">
             or call {site.phone}
           </a>
         </div>

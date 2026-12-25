@@ -62,10 +62,10 @@ export default function GlossaryPage() {
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8">
           <ButtonLink href="/contact">Ask Michelle a question</ButtonLink>
-          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
+          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4 tap">
             or call {site.phone}
           </a>
-          <Link href="/how-it-works" className="font-semibold text-navy underline decoration-brass underline-offset-4">
+          <Link href="/how-it-works" className="font-semibold text-navy underline decoration-brass underline-offset-4 tap">
             See every step
           </Link>
           <ShareButton title={`What the words mean · ${site.name}`} />

@@ -79,16 +79,16 @@ export default function HowItWorksPage() {
           <ButtonLink href="/contact">Talk with Michelle</ButtonLink>
           <PrintButton label="Print as a handout" />
           <ShareButton title={`How buying and selling works · ${site.name}`} />
-          <Link href="/checklists" className="font-semibold text-navy underline decoration-brass underline-offset-4">
+          <Link href="/checklists" className="font-semibold text-navy underline decoration-brass underline-offset-4 tap">
             Checklists
           </Link>
-          <Link href="/glossary" className="font-semibold text-navy underline decoration-brass underline-offset-4">
+          <Link href="/glossary" className="font-semibold text-navy underline decoration-brass underline-offset-4 tap">
             What the words mean
           </Link>
           <ButtonLink href="/home-value" variant="secondary">
             What is my home worth?
           </ButtonLink>
-          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
+          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4 tap">
             or call {site.phone}
           </a>
         </div>

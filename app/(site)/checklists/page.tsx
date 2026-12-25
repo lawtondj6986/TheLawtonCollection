@@ -59,12 +59,12 @@ export default function ChecklistsPage() {
       <Container className="mt-10 print:hidden">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8">
           <ButtonLink href="/contact">Talk with Michelle</ButtonLink>
-          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4">
+          <a href={telHref} className="text-lg font-semibold text-navy underline decoration-brass underline-offset-4 tap">
             or call {site.phone}
           </a>
           <PrintButton label="Print these lists" />
           <ShareButton title={`Checklists · ${site.name}`} />
-          <Link href="/glossary" className="font-semibold text-navy underline decoration-brass underline-offset-4">
+          <Link href="/glossary" className="font-semibold text-navy underline decoration-brass underline-offset-4 tap">
             What do these words mean?
           </Link>
         </div>

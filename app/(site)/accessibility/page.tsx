@@ -57,11 +57,11 @@ export default function AccessibilityPage() {
               Call or email and say what you were trying to do. Michelle can give you anything on this site by
               phone, by email, or on paper.
             </p>
-            <p className="mt-4 flex flex-col gap-1 text-lg sm:flex-row sm:gap-x-8">
-              <a href={telHref} className="link font-semibold">
+            <p className="mt-3 flex flex-col text-lg sm:flex-row sm:gap-x-8">
+              <a href={telHref} className="link tap font-semibold">
                 {site.phone}
               </a>
-              <a href={mailHref} className="link break-all">
+              <a href={mailHref} className="link tap break-all">
                 {site.email}
               </a>
             </p>

@@ -124,6 +124,11 @@
   .arrow { display: inline-block; margin-left: 0.3em; }
 }
 
+/* A stand-alone text link gets a thumb-sized touch area without looking
+   any bigger. */
+.tap { display: inline-block; padding-block: 0.55rem; }
+@media print { .tap { padding-block: 0; } }
+
 /* The reader's own text size (components/TextSize.tsx). */
 html[data-text="large"] { font-size: 118%; }
 html[data-text="larger"] { font-size: 131%; }
