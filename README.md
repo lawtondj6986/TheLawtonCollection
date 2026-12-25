@@ -121,6 +121,10 @@ Four calculators, adapted from the Mullings Team client tools: monthly payment, 
 - **Send to Michelle**: hands the numbers to the contact form through `sessionStorage`; the lead's source page records which calculator it came from.
 - **Not included, on purpose**: an automated home value estimate (the site promises none), a commercial lease calculator, and town price statistics.
 
+## The gift page (/merry-christmas)
+
+A private page for Michelle: a Christmas greeting and a seven-stop tour of her site. It is not linked from any page, not in the sitemap, and marked so search engines skip it; anyone with the address can still open it. It prints as a one-page card with a QR code (`public/brand/gift-qr.svg`) that opens the page. To remove it, delete `app/merry-christmas/` and the QR file.
+
 ## Accessibility
 
 - Built toward WCAG 2.2 AA. `/accessibility` says so in plain words and tells people how to reach Michelle if something gets in their way. It also says the site has not had a formal outside audit; keep that sentence true.

@@ -91,6 +91,18 @@
 }
 
 /* The hero photograph settles in slowly. */
+/* The gift page: each line arrives in turn, all within five seconds. */
+@keyframes unveil {
+  from { opacity: 0; transform: translateY(0.9rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .unveil { animation: unveil 1.1s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+}
+@media print {
+  .unveil { animation: none; }
+}
+
 @keyframes settle {
   from { transform: scale(1.07); }
   to { transform: none; }

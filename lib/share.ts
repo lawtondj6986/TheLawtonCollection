@@ -20,6 +20,7 @@ const staticTitles: Record<string, string> = {
   "/market-report": "Market update",
   "/privacy": "Privacy",
   "/accessibility": "Accessibility",
+  "/merry-christmas": "Merry Christmas, Mom",
 };
 
 export function shareTitle(path: string): string | undefined {
