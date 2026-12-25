@@ -48,7 +48,9 @@ test("seller net subtracts every cost", () => {
   // 600,000 - 180,000 payoff - 30,000 commission - 3,888 deed tax - 2,500 closing
   assert.equal(result("net", { price: 600000, area: "cape" }, "Estimated cash to you"), "$383,612");
   assert.equal(result("net", { price: 600000, area: "south_shore" }, "Massachusetts deed tax"), "$2,736");
-  assert.equal(result("net", { price: 100000, payoff: 150000 }, "Estimated cash to you").startsWith("-$"), true);
+  // Owing more than the sale brings: said in words, not as a negative number.
+  // 150,000 payoff + 5,000 commission + 456 deed tax + 2,500 closing - 100,000
+  assert.equal(result("net", { price: 100000, payoff: 150000 }, "You would need to bring"), "$57,956");
 });
 
 test("two- or three-family counts rent only for the months it comes in", () => {
@@ -80,4 +82,37 @@ test("interest over the whole loan is every payment minus the amount borrowed", 
   const expected = monthlyPayment(loan, 6.5, 30) * 360 - loan;
   assert.equal(result("payment", {}, "Interest over the whole loan"), usd(expected));
   assert.equal(result("payment", { down: 100 }, "Interest over the whole loan"), "$0");
+});
+
+const first = (id, values) => {
+  const calc = getCalculator(id);
+  return calc.compute({ ...calc.defaults, ...values })[0];
+};
+
+test("results never show a minus sign where plain words are clearer", () => {
+  const owing = first("net", { payoff: 900000 });
+  assert.equal(owing.label, "You would need to bring");
+  assert.ok(!owing.value.includes("-"));
+
+  const landlord = first("multi", { rent: 9000 });
+  assert.equal(landlord.label, "Left over each month");
+  assert.ok(!landlord.value.includes("-"));
+
+  const stretched = first("afford", { debts: 5000 });
+  assert.equal(stretched.value, "—");
+  assert.match(stretched.note, /lender/);
+});
+
+test("no calculator produces a broken number from empty, zero, or very large input", () => {
+  for (const calc of calculators) {
+    const tries = [Object.fromEntries(calc.fields.map((f) => [f.key, f.kind === "select" ? calc.defaults[f.key] : ""]))];
+    for (const f of calc.fields) {
+      if (f.kind === "select") continue;
+      for (const value of ["", 0, f.kind === "percent" ? 100 : f.kind === "number" ? 12 : 100000000]) tries.push({ ...calc.defaults, [f.key]: value });
+    }
+    for (const values of tries) {
+      const text = calc.compute(values).map((r) => `${r.value} ${r.note ?? ""}`).join(" ") + summarize(calc, values);
+      assert.doesNotMatch(text, /NaN|Infinity|undefined|-\$/, `${calc.id}: ${JSON.stringify(values)}`);
+    }
+  }
 });

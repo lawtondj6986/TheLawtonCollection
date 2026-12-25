@@ -142,7 +142,10 @@ export const calculators: Calculator[] = [
       const { budget, price, limitedByDebt } = affordablePrice(num(v, "income"), num(v, "debts"), cash, num(v, "rate"), num(v, "term"));
       const rounded = roundTo(price, 1000);
       return [
-        { label: "A home price to start from", value: usd(rounded), note: "using your down payment", primary: true },
+        // Debts already at the usual limit: a price here would only mislead.
+        budget <= 0 && num(v, "income") > 0
+          ? { label: "A home price to start from", value: "—", note: "Your monthly debts use up the usual lending limit. A lender can show you your options.", primary: true }
+          : { label: "A home price to start from", value: usd(rounded), note: "using your down payment", primary: true },
         {
           label: "Monthly housing budget",
           value: usd(budget),
@@ -177,7 +180,9 @@ export const calculators: Calculator[] = [
       const costs = num(v, "other") + num(v, "credits");
       const net = price - num(v, "payoff") - fee - stamps - costs;
       return [
-        { label: "Estimated cash to you", value: usd(net), note: "before any income tax on the gain", primary: true },
+        net < 0
+          ? { label: "You would need to bring", value: usd(-net), note: "to the closing, to pay off the mortgage and the costs", primary: true }
+          : { label: "Estimated cash to you", value: usd(net), note: "before any income tax on the gain", primary: true },
         { label: "Commission", value: usd(fee), note: `${num(v, "fee")}% of the sale price` },
         {
           label: "Massachusetts deed tax",
@@ -215,7 +220,9 @@ export const calculators: Calculator[] = [
       const months = Math.max(0, 12 - Math.min(12, num(v, "vacancy")));
       const rent = (num(v, "rent") * months) / 12;
       return [
-        { label: "Your share each month", value: usd(carrying - rent), note: "the full cost, minus the rent", primary: true },
+        rent > carrying
+          ? { label: "Left over each month", value: usd(rent - carrying), note: "after the rent pays the full cost", primary: true }
+          : { label: "Your share each month", value: usd(carrying - rent), note: "the full cost, minus the rent", primary: true },
         { label: "Full monthly cost", value: usd(carrying), note: "loan, tax, insurance, and upkeep" },
         { label: "Rent you can count on", value: usd(rent), note: `per month, with ${12 - months} empty month${12 - months === 1 ? "" : "s"} a year` },
         { label: "Rent covers", value: carrying > 0 ? `${Math.min(999, (rent / carrying) * 100).toFixed(0)}%` : "—", note: "of the full monthly cost" },

@@ -272,7 +272,7 @@ export function Calculators() {
                 </div>
               ))}
             </dl>
-            {calc.id === "afford" ? (
+            {calc.id === "afford" && results[0].value !== "—" ? (
               <button
                 type="button"
                 onClick={tryInPayment}
@@ -284,7 +284,7 @@ export function Calculators() {
             <button
               type="button"
               onClick={sendToMichelle}
-              className={`${calc.id === "afford" ? "mt-3" : "mt-8"} flex min-h-13 w-full items-center justify-center border border-brass px-6 text-[1.05rem] font-semibold text-salt hover:bg-salt hover:text-navy sm:w-fit print:hidden`}
+              className={`${calc.id === "afford" && results[0].value !== "—" ? "mt-3" : "mt-8"} flex min-h-13 w-full items-center justify-center border border-brass px-6 text-[1.05rem] font-semibold text-salt hover:bg-salt hover:text-navy sm:w-fit print:hidden`}
             >
               Send these numbers to Michelle
             </button>
