@@ -84,26 +84,8 @@ export const market = {
     } satisfies Source,
   },
 
-  // Town by town, single-family homes, January through March 2026 against
-  // the same months of 2025. This is the newest town report on the Cape
-  // association's public statistics site.
-  cape: {
-    period: "January through March 2026",
-    towns: [
-      { name: "Falmouth", href: "/cape-cod", closed: 67, median: 830000, medianChange: -3.5, days: 50, listPct: 95.6 },
-      { name: "Mashpee", href: "/cape-cod/mashpee", closed: 30, median: 739000, medianChange: -7.6, days: 102, listPct: 95.0 },
-      { name: "Bourne", href: "/cape-cod/bourne", closed: 20, median: 651500, medianChange: 9.4, days: 83, listPct: 94.4 },
-      { name: "Barnstable", href: "/cape-cod/barnstable", closed: 83, median: 690000, medianChange: -4.2, days: 59, listPct: 94.8 },
-    ],
-    source: {
-      name: "Cape Cod & Islands Association of REALTORS®",
-      detail: "Local Market Update by town, March 2026, for Falmouth, Mashpee, Bourne, and Barnstable",
-      url: "https://capecod.stats.10kresearch.com/reports",
-    } satisfies Source,
-  },
-
   // Michelle's own closed sales, added by her. Empty means not shown.
   recentSales: [] as { town: string; kind: string; closed: string; price: number }[],
 };
 
-export const marketSources: Source[] = [market.rates.source, market.state.source, market.counties.source, market.cape.source];
+export const marketSources: Source[] = [market.rates.source, market.state.source, market.counties.source];

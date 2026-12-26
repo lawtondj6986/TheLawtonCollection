@@ -43,6 +43,7 @@ test("links from the Start here page point at real anchors", () => {
 
 // The market update only prints figures that carry a source and a date.
 import { market, marketSources } from "../content/market.ts";
+import { capeTownNames, southShoreTownNames, townChecked, townFacts, townSources } from "../content/towns.ts";
 
 test("every market figure has a source, a link, and a date", () => {
   for (const s of marketSources) {
@@ -58,10 +59,22 @@ test("every market figure has a source, a link, and a date", () => {
     assert.ok(county.ytd.median > 100000 && county.ytd.closed > 0 && county.inventory.homes > 0, county.name);
     assert.ok(county.ytd.listPct > 50 && county.ytd.listPct < 120, county.name);
   }
-  for (const town of market.cape.towns) {
-    assert.ok(town.closed > 0 && town.median > 100000 && town.days > 0, town.name);
-    assert.ok(town.listPct > 50 && town.listPct < 120, town.name);
+});
+
+test("every town profile has complete figures and links to its sources", () => {
+  const names = [...southShoreTownNames, ...capeTownNames];
+  assert.equal(names.length, 13);
+  for (const name of names) {
+    const town = townFacts[name];
+    assert.ok(town, name);
+    assert.ok(town.closed > 0 && town.median > 100000 && town.days > 0, name);
+    assert.ok(town.listPct > 50 && town.listPct < 120, name);
+    assert.ok(town.population > 1000 && town.income > 20000, name);
+    assert.ok(town.history.length > 40 && /\d{4}/.test(town.incorporated), name);
+    for (const url of Object.values(town.links)) assert.match(url, /^https:\/\//, name);
   }
+  for (const s of townSources) assert.ok(s.name && s.detail && /^https:\/\//.test(s.url));
+  assert.match(townChecked, /20\d\d/);
 });
 
 test("no sold homes are listed unless Michelle adds her own", () => {

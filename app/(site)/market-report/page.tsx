@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container, PageHeader } from "@/components/ui";
 import { SubscribeForm } from "@/components/SubscribeForm";
 import { market, marketSources, type Source } from "@/content/market";
+import { capeTownNames, southShoreTownNames, townFacts, townPeriod, townSources } from "@/content/towns";
 import { monthlyPayment } from "@/lib/calc";
 import { pageMeta } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
@@ -14,7 +15,7 @@ export const metadata = pageMeta({
 });
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
-const change = (n: number) => `${n > 0 ? "up" : "down"} ${Math.abs(n)}%`;
+const change = (n: number) => (n === 0 ? "no change" : `${n > 0 ? "up" : "down"} ${Math.abs(n)}%`);
 
 function Figure({ value, label, note }: { value: string; label: string; note?: string }) {
   return (
@@ -42,7 +43,9 @@ function SourceLine({ source, children }: { source: Source; children?: React.Rea
 }
 
 export default function MarketReportPage() {
-  const { rates, state, counties, cape } = market;
+  const { rates, state, counties } = market;
+  const capeHref: Record<string, string> = { Falmouth: "/cape-cod", Mashpee: "/cape-cod/mashpee", Bourne: "/cape-cod/bourne", Barnstable: "/cape-cod/barnstable" };
+  const cape = { period: townPeriod, towns: capeTownNames.map((name) => ({ ...townFacts[name], href: capeHref[name] })), source: townSources[0] };
   const capeCounty = counties.cape;
 
   // Plain arithmetic on a $400,000 loan over 30 years: principal and
@@ -163,8 +166,7 @@ export default function MarketReportPage() {
 
             <h3 className="mt-14 text-[1.9rem]">Falmouth and the Upper Cape, town by town</h3>
             <p className="mt-3 max-w-3xl text-ink/90">
-              The newest town-by-town report covers {cape.period}, compared with the same months of 2025. It is
-              older than the county figures above, so read it as a guide to how the towns compare with each other.
+Single-family homes, {cape.period}, compared with the same months of 2025.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:hidden">
@@ -216,9 +218,7 @@ export default function MarketReportPage() {
               Town numbers come from a small number of sales, so one unusual house can move them. For the last few
               months on your own street, ask Michelle.
             </p>
-            <SourceLine source={cape.source}>
-              It is the newest town edition on the association&rsquo;s public statistics site.
-            </SourceLine>
+            <SourceLine source={cape.source} />
           </section>
 
           <section aria-labelledby="south">
@@ -247,9 +247,54 @@ export default function MarketReportPage() {
                 </div>
               ))}
             </div>
+            <h3 className="mt-14 text-[1.9rem]">Easton and Greater Brockton, town by town</h3>
+            <p className="mt-3 max-w-3xl text-ink/90">Single-family homes, {townPeriod}, compared with the same months of 2025.</p>
+            <ul className="mt-6 border-t border-line lg:hidden">
+              {southShoreTownNames.map((name) => {
+                const t = townFacts[name];
+                return (
+                  <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line py-3">
+                    <Link href={`/south-shore#${name.toLowerCase().replace(/ /g, "-")}`} className="link font-serif text-[1.3rem]">{name}</Link>
+                    <span className="text-base text-shingle-deep">
+                      <span className="font-serif text-[1.3rem] text-navy tabular-nums">{usd(t.median)}</span>, {change(t.medianChange)} · {t.days} days
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-6 hidden lg:block">
+              <table className="w-full border-collapse text-left">
+                <caption className="sr-only">Single-family home sales by South Shore town, {townPeriod}</caption>
+                <thead>
+                  <tr className="border-b border-navy text-base text-shingle-deep">
+                    <th scope="col" className="py-3 pr-4 font-semibold">Town</th>
+                    <th scope="col" className="py-3 pr-4 font-semibold">Median price</th>
+                    <th scope="col" className="py-3 pr-4 font-semibold">From a year earlier</th>
+                    <th scope="col" className="py-3 pr-4 font-semibold">Homes sold</th>
+                    <th scope="col" className="py-3 font-semibold">Days to sell</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {southShoreTownNames.map((name) => {
+                    const t = townFacts[name];
+                    return (
+                      <tr key={name} className="border-b border-line">
+                        <th scope="row" className="py-3 pr-4 font-serif text-[1.3rem] font-normal">
+                          <Link href={`/south-shore#${name.toLowerCase().replace(/ /g, "-")}`} className="link">{name}</Link>
+                        </th>
+                        <td className="py-3 pr-4 font-serif text-[1.3rem] text-navy tabular-nums">{usd(t.median)}</td>
+                        <td className="py-3 pr-4">{change(t.medianChange)}</td>
+                        <td className="py-3 pr-4 tabular-nums">{t.closed}</td>
+                        <td className="py-3 tabular-nums">{t.days}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
             <p className="mt-6 max-w-3xl text-ink/90">
-              County figures set the direction. Easton, Brockton, and the Bridgewaters each run a little differently,
-              and Michelle has the current numbers for each town and street.
+              Each town name opens its profile, with history, household income, and links to the reports. For your
+              own street, ask Michelle.
             </p>
             <p className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-1">
               <Link href="/home-value" className="link tap font-semibold">
@@ -257,7 +302,7 @@ export default function MarketReportPage() {
               </Link>
               <a href={telHref} className="link tap font-semibold">or call {site.phone}</a>
             </p>
-            <SourceLine source={counties.source} />
+            <SourceLine source={townSources[0]}>County figures are from the same association&rsquo;s county report.</SourceLine>
           </section>
 
           <section aria-labelledby="letter" className="grid gap-8 border-t border-line pt-14 md:grid-cols-2 md:items-center md:gap-12">
@@ -278,7 +323,7 @@ export default function MarketReportPage() {
               estimated or filled in. Where a number could not be traced to a published report, it was left out.
             </p>
             <ul className="mt-4 space-y-3">
-              {marketSources.map((s) => (
+              {[...marketSources, ...townSources].map((s) => (
                 <li key={s.detail}>
                   <a href={s.url} target="_blank" rel="noopener" className="link font-semibold text-navy">
                     {s.name}

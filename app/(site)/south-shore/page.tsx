@@ -2,13 +2,15 @@ import { Container, PageHeader, ButtonLink, Rule } from "@/components/ui";
 import { FrameCard } from "@/components/Cards";
 import { brockton, easton, southShoreTowns } from "@/content/places";
 import { placeImages } from "@/content/images";
+import { southShoreTownNames } from "@/content/towns";
+import { TownCard, TownSources } from "@/components/TownProfile";
 import { pageMeta } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "South Shore",
   description:
-    "Homes in Easton, Brockton, the Bridgewaters, Stoughton, and nearby towns. Local notes and straight advice from Michelle Lawton.",
+    "Easton, Brockton, the Bridgewaters, Stoughton, and nearby towns: history, home prices, days to sell, and household income, each with its source.",
   path: "/south-shore",
 });
 
@@ -39,19 +41,28 @@ export default function SouthShorePage() {
       </Container>
 
       <Container className="reveal mt-20">
-        <h2 className="text-[2.2rem]">Also in Greater Brockton</h2>
+        <h2 id="towns" className="scroll-mt-28 text-[2.2rem]">Town by town</h2>
         <Rule className="mt-4" />
-        <ul className="mt-8 grid gap-x-10 border-t border-line sm:grid-cols-2">
-          {southShoreTowns.map((town) => (
-            <li key={town.name} className="border-b border-line py-5">
-              <p className="font-serif text-[1.6rem] leading-tight text-navy">{town.name}</p>
-              <p className="mt-1 text-ink/90">{town.note}</p>
-            </li>
+        <p className="mt-6 max-w-3xl text-ink/90">
+          A little history and the current numbers for each town Michelle works in: what homes sell for, how long
+          they take, and who lives there. Each card links to the town&rsquo;s history, its Census profile, and the
+          latest sales report.
+        </p>
+        <ul className="mt-8 grid gap-5 lg:grid-cols-2">
+          {southShoreTownNames.map((name) => (
+            <TownCard
+              key={name}
+              name={name}
+              id={name.toLowerCase().replace(/ /g, "-")}
+              note={southShoreTowns.find((t) => t.name === name)?.note}
+            />
           ))}
         </ul>
-        <p className="mt-6 max-w-2xl text-base text-shingle-deep">
-          You won&rsquo;t find made-up averages here. Ask about a town or a street and Michelle will send you real,
-          current numbers.
+        <div className="mt-8 max-w-4xl">
+          <TownSources />
+        </div>
+        <p className="mt-6 max-w-2xl text-ink/90">
+          Town figures set the direction. For your own street, ask Michelle and she will send you the recent sales.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
           <ButtonLink href="/contact">Talk with Michelle</ButtonLink>

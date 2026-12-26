@@ -1,5 +1,6 @@
 // Local notes for the market and village pages. Plain observations only:
-// no school ratings, no median prices, no invented market statistics.
+// no school ratings and no invented statistics. Sourced town figures live
+// in content/towns.ts.
 
 export type Market = "cape" | "south_shore";
 

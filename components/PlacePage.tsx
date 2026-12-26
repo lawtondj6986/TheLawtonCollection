@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { townFacts } from "@/content/towns";
+import { TownNumbers, TownSources } from "@/components/TownProfile";
 import { Container, Rule } from "./ui";
 import { Photo } from "./Photo";
 import { Monogram } from "./Monogram";
@@ -13,6 +15,7 @@ import { site } from "@/lib/site";
 export function PlacePage({ place }: { place: Place }) {
   const parent = place.market === "cape" ? { href: "/cape-cod", label: "Cape Cod" } : { href: "/south-shore", label: "South Shore" };
   const image = placeImages[place.slug];
+  const town = townFacts[place.town];
 
   // Breadcrumb data so search results can show "Cape Cod › Mashpee".
   const breadcrumbs = {
@@ -75,6 +78,25 @@ export function PlacePage({ place }: { place: Place }) {
               ))}
             </div>
           </section>
+
+          {town ? (
+            <section aria-labelledby="numbers">
+              <h2 id="numbers" className="text-[2rem]">
+                {town.name === place.name ? "By the numbers" : `${town.name} by the numbers`}
+              </h2>
+              <p className="mt-3 text-base text-shingle-deep">
+                {town.county} · Incorporated {town.incorporated}
+                {town.name === place.name ? "" : ` · ${place.name} is part of ${town.name}; the figures are for the whole town`}
+              </p>
+              <p className="mt-3 text-ink/90">{town.history}</p>
+              <div className="mt-6 border-t border-line pt-6">
+                <TownNumbers town={town} />
+              </div>
+              <div className="mt-6">
+                <TownSources />
+              </div>
+            </section>
+          ) : null}
 
           <section aria-labelledby="for">
             <h2 id="for" className="text-[2rem]">A good fit for</h2>
