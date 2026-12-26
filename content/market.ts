@@ -13,7 +13,7 @@ export const market = {
   // The date the newest figure on the page was published.
   asOf: "December 24, 2026",
   // The date each figure was read from its original report.
-  checked: "December 25, 2026",
+  checked: "December 26, 2026",
 
   rates: {
     date: "December 24, 2026",
@@ -33,28 +33,62 @@ export const market = {
     period: "November 2026",
     singleFamilyMedian: 675000,
     singleFamilyMedianChange: 2.3,
-    condoMedian: 549000,
+    condoMedian: 549450,
     condoMedianChange: 3.8,
+    singleFamilySales: 3010,
     singleFamilySalesChange: -9.5,
     condoSalesChange: -13.2,
+    singleFamilyInventory: 8479,
     singleFamilyInventoryChange: 3.4,
     condoInventoryChange: 4.8,
     source: {
       name: "Massachusetts Association of REALTORS®",
-      detail: "November 2026 figures, as reported by Boston Agent Magazine on December 21, 2026",
-      url: "https://bostonagentmagazine.com/2026/12/21/mar-november-data/",
+      detail: "Market One Sheet, November 2026",
+      url: "https://marealtor.com/market-data",
     } satisfies Source,
   },
 
-  // Single-family homes, January through March 2026 compared with the
-  // same months of 2025. This is the newest report on the association's
-  // public statistics site.
+  // Single-family homes by county. `ytd` is January through November 2026
+  // against the same months of 2025; `month` is November alone; inventory
+  // is the count at the end of November.
+  counties: {
+    period: "January through November 2026",
+    month: "November 2026",
+    cape: {
+      name: "Barnstable County",
+      covers: "all of Cape Cod",
+      ytd: { median: 815000, medianChange: 4.0, closed: 4403, closedChange: -2.8, days: 54, listPct: 95.8 },
+      month: { median: 886250, medianChange: 15.2, closed: 256, closedChange: -29.5 },
+      inventory: { homes: 931, change: -23.6, monthsSupply: 2.4 },
+    },
+    southShore: [
+      {
+        name: "Plymouth County",
+        covers: "includes Brockton and the Bridgewaters",
+        ytd: { median: 685000, medianChange: 5.4, closed: 4000, closedChange: -0.2, days: 43, listPct: 99.1 },
+        month: { median: 680000, medianChange: 4.6, closed: 295, closedChange: -19.2 },
+        inventory: { homes: 908, change: 6.7, monthsSupply: 2.5 },
+      },
+      {
+        name: "Bristol County",
+        covers: "includes Easton",
+        ytd: { median: 560000, medianChange: 1.8, closed: 2952, closedChange: 0.5, days: 46, listPct: 99.0 },
+        month: { median: 562800, medianChange: 2.4, closed: 239, closedChange: 0.8 },
+        inventory: { homes: 758, change: 14.8, monthsSupply: 2.8 },
+      },
+    ],
+    source: {
+      name: "Massachusetts Association of REALTORS®",
+      detail: "Local Market Update by county, November 2026",
+      url: "https://marealtor.com/market-data",
+    } satisfies Source,
+  },
+
+  // Town by town, single-family homes, January through March 2026 against
+  // the same months of 2025. This is the newest town report on the Cape
+  // association's public statistics site.
   cape: {
     period: "January through March 2026",
-    edition: "March 2026",
-    county: { closed: 433, closedChange: -11.5, median: 760000, medianChange: 1.3, days: 69, listPct: 94.4 },
-    // End of March 2026.
-    inventory: { homes: 464, change: -21.8, monthsSupply: 2.1 },
     towns: [
       { name: "Falmouth", href: "/cape-cod", closed: 67, median: 830000, medianChange: -3.5, days: 50, listPct: 95.6 },
       { name: "Mashpee", href: "/cape-cod/mashpee", closed: 30, median: 739000, medianChange: -7.6, days: 102, listPct: 95.0 },
@@ -63,7 +97,7 @@ export const market = {
     ],
     source: {
       name: "Cape Cod & Islands Association of REALTORS®",
-      detail: "Local Market Update, March 2026, for Barnstable County, Falmouth, Mashpee, Bourne, and Barnstable",
+      detail: "Local Market Update by town, March 2026, for Falmouth, Mashpee, Bourne, and Barnstable",
       url: "https://capecod.stats.10kresearch.com/reports",
     } satisfies Source,
   },
@@ -72,4 +106,4 @@ export const market = {
   recentSales: [] as { town: string; kind: string; closed: string; price: number }[],
 };
 
-export const marketSources: Source[] = [market.rates.source, market.state.source, market.cape.source];
+export const marketSources: Source[] = [market.rates.source, market.state.source, market.counties.source, market.cape.source];

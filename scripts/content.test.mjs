@@ -54,6 +54,10 @@ test("every market figure has a source, a link, and a date", () => {
   assert.match(market.checked, /20\d\d/, "say when the figures were checked");
   assert.match(market.rates.date, /20\d\d/);
   assert.ok(market.rates.thirtyYear > 0 && market.rates.thirtyYear < 20);
+  for (const county of [market.counties.cape, ...market.counties.southShore]) {
+    assert.ok(county.ytd.median > 100000 && county.ytd.closed > 0 && county.inventory.homes > 0, county.name);
+    assert.ok(county.ytd.listPct > 50 && county.ytd.listPct < 120, county.name);
+  }
   for (const town of market.cape.towns) {
     assert.ok(town.closed > 0 && town.median > 100000 && town.days > 0, town.name);
     assert.ok(town.listPct > 50 && town.listPct < 120, town.name);

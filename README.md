@@ -127,7 +127,7 @@ A private page for Michelle: a Christmas greeting and a seven-stop tour of her s
 
 ## Market update (/market-report)
 
-All figures live in `content/market.ts`, each beside the source it was read from and its date. The rule: print only numbers you can point to in a published report. To publish a new edition, update the numbers, dates, and sources there; the page and the dollar examples (computed from the rates) follow. South Shore town figures are left out until a published source is on hand. `recentSales` is for Michelle's own closed sales; while it is empty, no "recently sold" section appears.
+All figures live in `content/market.ts`, each beside the source it was read from and its date. The rule: print only numbers you can point to in a published report. To publish a new edition, update the numbers, dates, and sources there; the page and the dollar examples (computed from the rates) follow. State and county figures come from the monthly reports linked on marealtor.com/market-data (Market One Sheet and Local Market Update by county); Upper Cape town figures come from the Cape association's public statistics site. South Shore town figures are left out until a published source is on hand. `recentSales` is for Michelle's own closed sales; while it is empty, no "recently sold" section appears.
 
 ## Accessibility
 

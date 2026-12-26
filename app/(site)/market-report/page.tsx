@@ -9,7 +9,7 @@ import { site, telHref } from "@/lib/site";
 export const metadata = pageMeta({
   title: `Market update, ${market.edition}`,
   description:
-    "Mortgage rates, Massachusetts home prices, and Upper Cape town figures for Cape Cod and the South Shore, in plain words, with every number sourced.",
+    "Mortgage rates and home prices for Cape Cod, Plymouth County, and Bristol County, in plain words, with every number sourced and dated.",
   path: "/market-report",
 });
 
@@ -42,7 +42,8 @@ function SourceLine({ source, children }: { source: Source; children?: React.Rea
 }
 
 export default function MarketReportPage() {
-  const { rates, state, cape } = market;
+  const { rates, state, counties, cape } = market;
+  const capeCounty = counties.cape;
 
   // Plain arithmetic on a $400,000 loan over 30 years: principal and
   // interest only, at this week's average rate and at last year's.
@@ -65,13 +66,14 @@ export default function MarketReportPage() {
         <div className="space-y-16 sm:space-y-20">
           <section aria-labelledby="short" className="max-w-3xl">
             <p className="eyebrow">The short version</p>
-            <h2 id="short" className="mt-3 text-[2.2rem] sm:text-[2.6rem]">Four things to know</h2>
+            <h2 id="short" className="mt-3 text-[2.2rem] sm:text-[2.6rem]">Five things to know</h2>
             <ul className="mt-6 space-y-4 text-lg text-ink/90">
               {[
                 `Mortgage rates are ${rateUp ? "higher" : "lower"} than a year ago. The average 30-year rate is ${rates.thirtyYear}%, against ${rates.yearAgo}% last December.`,
-                `Across Massachusetts, prices are still edging up. The median single-family home sold for ${usd(state.singleFamilyMedian)} in November, ${change(state.singleFamilyMedianChange)} from a year earlier.`,
-                `Fewer homes are selling, and more are for sale. Single-family sales were ${change(state.singleFamilySalesChange)} and the number of homes on the market was ${change(state.singleFamilyInventoryChange)}. Buyers have a little more room to choose and to negotiate.`,
-                `Across Cape Cod in the first three months of the year, a typical house sold for about ${Math.round(cape.county.listPct)}% of its first asking price, after about ${cape.county.days} days. Pricing it right at the start still matters most.`,
+                `Across Massachusetts, prices are still edging up. The median single-family home sold for ${usd(state.singleFamilyMedian)} in November, ${change(state.singleFamilyMedianChange)} from a year earlier, while sales were ${change(state.singleFamilySalesChange)}.`,
+                `Cape Cod is tighter than the rest of the state. Through November the median was ${usd(capeCounty.ytd.median)}, ${change(capeCounty.ytd.medianChange)}, and there were ${Math.abs(capeCounty.inventory.change)}% fewer houses for sale than a year ago.`,
+                `On the South Shore, buyers have more to choose from. Houses for sale were ${change(counties.southShore[0].inventory.change)} in Plymouth County and ${change(counties.southShore[1].inventory.change)} in Bristol County. Median prices this year are ${change(counties.southShore[0].ytd.medianChange)} and ${change(counties.southShore[1].ytd.medianChange)}.`,
+                `Pricing it right at the start still matters most. In all three counties, houses sold for between ${Math.round(capeCounty.ytd.listPct)}% and ${Math.round(counties.southShore[0].ytd.listPct)}% of their first asking price this year.`,
               ].map((line) => (
                 <li key={line} className="flex gap-3">
                   <span aria-hidden className="mt-[0.75em] h-px w-5 shrink-0 bg-brass" />
@@ -129,8 +131,8 @@ export default function MarketReportPage() {
             <div className="figures mt-8 grid grid-cols-2 gap-x-8 gap-y-8 max-[359px]:grid-cols-1 lg:grid-cols-4">
               <Figure value={usd(state.singleFamilyMedian)} label="Median single-family price" note={`${change(state.singleFamilyMedianChange)} from a year earlier`} />
               <Figure value={usd(state.condoMedian)} label="Median condo price" note={`${change(state.condoMedianChange)} from a year earlier`} />
-              <Figure value={`${Math.abs(state.singleFamilySalesChange)}%`} label="Fewer single-family sales" note={`condo sales ${change(state.condoSalesChange)}`} />
-              <Figure value={`${state.singleFamilyInventoryChange}%`} label="More single-family homes for sale" note={`condos ${change(state.condoInventoryChange)}`} />
+              <Figure value={state.singleFamilySales.toLocaleString("en-US")} label="Single-family homes sold" note={`${change(state.singleFamilySalesChange)}; condo sales ${change(state.condoSalesChange)}`} />
+              <Figure value={state.singleFamilyInventory.toLocaleString("en-US")} label="Single-family homes for sale" note={`${change(state.singleFamilyInventoryChange)}; condos ${change(state.condoInventoryChange)}`} />
             </div>
             <p className="mt-8 max-w-3xl text-ink/90">
               A median is the middle sale: half sold for more, half for less. It tells you the direction of the
@@ -140,21 +142,37 @@ export default function MarketReportPage() {
           </section>
 
           <section aria-labelledby="cape">
-            <p className="eyebrow">Cape Cod · {cape.period}</p>
-            <h2 id="cape" className="mt-3 text-[2.2rem] sm:text-[2.6rem]">Falmouth and the Upper Cape, town by town</h2>
+            <p className="eyebrow">Cape Cod · {counties.period}</p>
+            <h2 id="cape" className="mt-3 text-[2.2rem] sm:text-[2.6rem]">Prices up, and little for sale</h2>
             <p className="mt-4 max-w-3xl text-ink/90">
-              Single-family homes, compared with the same three months of 2025. Across Barnstable County the median
-              was {usd(cape.county.median)}, {change(cape.county.medianChange)}, on {cape.county.closed} sales. At the end
-              of March there were {cape.inventory.homes} houses for sale, {change(cape.inventory.change)}, which is about{" "}
-              {cape.inventory.monthsSupply} months of supply.
+              Single-family homes in {capeCounty.name}, which is {capeCounty.covers}, compared with the same months of
+              2025.
+            </p>
+            <div className="figures mt-8 grid grid-cols-2 gap-x-8 gap-y-8 max-[359px]:grid-cols-1 lg:grid-cols-4">
+              <Figure value={usd(capeCounty.ytd.median)} label="Median price" note={`${change(capeCounty.ytd.medianChange)} from a year earlier`} />
+              <Figure value={capeCounty.ytd.closed.toLocaleString("en-US")} label="Homes sold" note={change(capeCounty.ytd.closedChange)} />
+              <Figure value={capeCounty.inventory.homes.toLocaleString("en-US")} label="For sale at the end of November" note={`${change(capeCounty.inventory.change)}; about ${capeCounty.inventory.monthsSupply} months of supply`} />
+              <Figure value={`${capeCounty.ytd.listPct}%`} label="Of the first asking price" note={`after about ${capeCounty.ytd.days} days`} />
+            </div>
+            <p className="mt-8 max-w-3xl text-ink/90">
+              In November alone the median was {usd(capeCounty.month.median)}, {change(capeCounty.month.medianChange)}, on{" "}
+              {capeCounty.month.closed} sales, which were {change(capeCounty.month.closedChange)}. One month with few
+              sales can swing a long way, so the figures above use the whole year so far.
+            </p>
+            <SourceLine source={counties.source} />
+
+            <h3 className="mt-14 text-[1.9rem]">Falmouth and the Upper Cape, town by town</h3>
+            <p className="mt-3 max-w-3xl text-ink/90">
+              The newest town-by-town report covers {cape.period}, compared with the same months of 2025. It is
+              older than the county figures above, so read it as a guide to how the towns compare with each other.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:hidden">
               {cape.towns.map((t) => (
                 <div key={t.name} className="border border-line bg-white p-5">
-                  <h3 className="text-[1.6rem]">
+                  <h4 className="font-serif text-[1.6rem] text-navy">
                     <Link href={t.href} className="link">{t.name}</Link>
-                  </h3>
+                  </h4>
                   <p className="mt-2 font-serif text-[2.2rem] leading-none text-navy tabular-nums">{usd(t.median)}</p>
                   <p className="mt-1 text-base text-shingle-deep">median price, {change(t.medianChange)}</p>
                   <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-4 text-base">
@@ -195,29 +213,51 @@ export default function MarketReportPage() {
             </table>
 
             <p className="mt-6 max-w-3xl text-ink/90">
-              Town numbers come from a small number of sales, so one unusual house can move them. They are a
-              starting point. For the last few months on your own street, ask Michelle.
+              Town numbers come from a small number of sales, so one unusual house can move them. For the last few
+              months on your own street, ask Michelle.
             </p>
             <SourceLine source={cape.source}>
-              It is the newest edition on the association&rsquo;s public statistics site.
+              It is the newest town edition on the association&rsquo;s public statistics site.
             </SourceLine>
           </section>
 
-          <section aria-labelledby="south" className="border-l-2 border-brass pl-5 sm:pl-7">
-            <p className="eyebrow">South Shore</p>
-            <h2 id="south" className="mt-3 text-[2.2rem] sm:text-[2.6rem]">Easton and Greater Brockton</h2>
+          <section aria-labelledby="south">
+            <p className="eyebrow">South Shore · {counties.period}</p>
+            <h2 id="south" className="mt-3 text-[2.2rem] sm:text-[2.6rem]">Steady prices, more to choose from</h2>
             <p className="mt-4 max-w-3xl text-ink/90">
-              Town-by-town numbers for Easton, Brockton, and the Bridgewaters are not printed here yet, because
-              this page only shows figures that can be traced to a published source. Until they are, the
-              Massachusetts figures above are the nearest published guide. Michelle has the current local numbers
-              and will go over them with you.
+              Single-family homes in the two counties Michelle works on the South Shore, compared with the same
+              months of 2025.
             </p>
-            <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              {counties.southShore.map((c) => (
+                <div key={c.name} className="border border-line bg-white p-6 sm:p-7">
+                  <h3 className="text-[1.75rem]">{c.name}</h3>
+                  <p className="text-base text-shingle-deep">{c.covers}</p>
+                  <p className="mt-4 font-serif text-[2.6rem] leading-none text-navy tabular-nums">{usd(c.ytd.median)}</p>
+                  <p className="mt-1.5 text-base text-shingle-deep">median price, {change(c.ytd.medianChange)} from a year earlier</p>
+                  <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 text-base">
+                    <div><dt className="text-shingle-deep">Homes sold</dt><dd className="font-semibold text-navy">{c.ytd.closed.toLocaleString("en-US")}, {change(c.ytd.closedChange)}</dd></div>
+                    <div><dt className="text-shingle-deep">For sale, end of November</dt><dd className="font-semibold text-navy">{c.inventory.homes}, {change(c.inventory.change)}</dd></div>
+                    <div><dt className="text-shingle-deep">Days to sell</dt><dd className="font-semibold text-navy">{c.ytd.days}</dd></div>
+                    <div><dt className="text-shingle-deep">Of first asking price</dt><dd className="font-semibold text-navy">{c.ytd.listPct.toFixed(1)}%</dd></div>
+                  </dl>
+                  <p className="mt-5 text-base text-shingle-deep">
+                    November alone: {usd(c.month.median)} on {c.month.closed} sales.
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 max-w-3xl text-ink/90">
+              County figures set the direction. Easton, Brockton, and the Bridgewaters each run a little differently,
+              and Michelle has the current numbers for each town and street.
+            </p>
+            <p className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-1">
               <Link href="/home-value" className="link tap font-semibold">
                 Ask what your home is worth<span aria-hidden className="arrow">→</span>
               </Link>
               <a href={telHref} className="link tap font-semibold">or call {site.phone}</a>
             </p>
+            <SourceLine source={counties.source} />
           </section>
 
           <section aria-labelledby="letter" className="grid gap-8 border-t border-line pt-14 md:grid-cols-2 md:items-center md:gap-12">
@@ -239,7 +279,7 @@ export default function MarketReportPage() {
             </p>
             <ul className="mt-4 space-y-3">
               {marketSources.map((s) => (
-                <li key={s.url}>
+                <li key={s.detail}>
                   <a href={s.url} target="_blank" rel="noopener" className="link font-semibold text-navy">
                     {s.name}
                     <span className="sr-only"> (opens in a new tab)</span>
