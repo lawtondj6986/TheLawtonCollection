@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container, PageHeader } from "@/components/ui";
 import { SubscribeForm } from "@/components/SubscribeForm";
-import { market, marketSources } from "@/content/market";
+import { market, marketSources, type Source } from "@/content/market";
 import { monthlyPayment } from "@/lib/calc";
 import { pageMeta } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
@@ -19,15 +19,26 @@ const change = (n: number) => `${n > 0 ? "up" : "down"} ${Math.abs(n)}%`;
 function Figure({ value, label, note }: { value: string; label: string; note?: string }) {
   return (
     <div className="border-t border-brass/60 pt-4">
-      <p className="font-serif text-[2.5rem] leading-none text-navy tabular-nums sm:text-[2.9rem]">{value}</p>
+      <p className="font-serif text-[2.1rem] leading-none text-navy tabular-nums min-[400px]:text-[2.5rem] sm:text-[2.9rem]">{value}</p>
       <p className="mt-2 font-semibold text-navy">{label}</p>
       {note ? <p className="mt-0.5 text-base text-shingle-deep">{note}</p> : null}
     </div>
   );
 }
 
-function SourceLine({ children }: { children: React.ReactNode }) {
-  return <p className="mt-6 text-base text-shingle-deep">{children}</p>;
+// Every section names where its numbers came from, links to the original,
+// and says when it was checked.
+function SourceLine({ source, children }: { source: Source; children?: React.ReactNode }) {
+  return (
+    <p className="mt-6 border-l-2 border-brass pl-4 text-base text-shingle-deep">
+      <span className="font-semibold text-navy">Source:</span>{" "}
+      <a href={source.url} target="_blank" rel="noopener" className="link font-semibold text-navy">
+        {source.name}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      . {source.detail}. Checked {market.checked}.{children ? <> {children}</> : null}
+    </p>
+  );
 }
 
 export default function MarketReportPage() {
@@ -45,8 +56,8 @@ export default function MarketReportPage() {
     <>
       <PageHeader eyebrow={`Market update · ${market.edition}`} title="Where things stand on Cape Cod and the South Shore">
         <p>
-          Rates, prices, and how long homes are taking to sell, in plain words. Every number comes from a named
-          source and carries its date. Figures as of {market.asOf}.
+          Rates, prices, and how long homes are taking to sell, in plain words. Every number names its source,
+          links to the original report, and carries its date. Figures as of {market.asOf}.
         </p>
       </PageHeader>
 
@@ -73,7 +84,7 @@ export default function MarketReportPage() {
           <section aria-labelledby="rates">
             <p className="eyebrow">Mortgage rates</p>
             <h2 id="rates" className="mt-3 text-[2.2rem] sm:text-[2.6rem]">What a loan costs this week</h2>
-            <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
+            <div className="figures mt-8 grid grid-cols-2 gap-x-8 gap-y-8 max-[359px]:grid-cols-1 lg:grid-cols-4">
               <Figure value={`${rates.thirtyYear}%`} label="30-year fixed" note="national average" />
               <Figure value={`${rates.fifteenYear}%`} label="15-year fixed" note="national average" />
               <Figure value={`${rates.weekBefore}%`} label="A week earlier" note="30-year fixed" />
@@ -106,16 +117,16 @@ export default function MarketReportPage() {
                 </Link>
               </div>
             </div>
-            <SourceLine>
-              Source: {rates.source.name}, {rates.source.detail}. Payment examples are arithmetic on those rates:
-              loan payment only, before property tax and insurance.
+            <SourceLine source={rates.source}>
+              The dollar examples are arithmetic on those rates: loan payment only, before property tax and
+              insurance.
             </SourceLine>
           </section>
 
           <section aria-labelledby="state">
             <p className="eyebrow">Massachusetts · {state.period}</p>
             <h2 id="state" className="mt-3 text-[2.2rem] sm:text-[2.6rem]">Prices up a little, sales down</h2>
-            <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
+            <div className="figures mt-8 grid grid-cols-2 gap-x-8 gap-y-8 max-[359px]:grid-cols-1 lg:grid-cols-4">
               <Figure value={usd(state.singleFamilyMedian)} label="Median single-family price" note={`${change(state.singleFamilyMedianChange)} from a year earlier`} />
               <Figure value={usd(state.condoMedian)} label="Median condo price" note={`${change(state.condoMedianChange)} from a year earlier`} />
               <Figure value={`${Math.abs(state.singleFamilySalesChange)}%`} label="Fewer single-family sales" note={`condo sales ${change(state.condoSalesChange)}`} />
@@ -125,9 +136,7 @@ export default function MarketReportPage() {
               A median is the middle sale: half sold for more, half for less. It tells you the direction of the
               market, not the value of any one house.
             </p>
-            <SourceLine>
-              Source: {state.source.name}, {state.source.detail}.
-            </SourceLine>
+            <SourceLine source={state.source} />
           </section>
 
           <section aria-labelledby="cape">
@@ -189,9 +198,8 @@ export default function MarketReportPage() {
               Town numbers come from a small number of sales, so one unusual house can move them. They are a
               starting point. For the last few months on your own street, ask Michelle.
             </p>
-            <SourceLine>
-              Source: {cape.source.name}, {cape.source.detail}. It is the newest edition on the association&rsquo;s
-              public statistics site.
+            <SourceLine source={cape.source}>
+              It is the newest edition on the association&rsquo;s public statistics site.
             </SourceLine>
           </section>
 
@@ -224,7 +232,11 @@ export default function MarketReportPage() {
           </section>
 
           <section aria-labelledby="sources" className="max-w-3xl text-base text-shingle-deep">
-            <h2 id="sources" className="font-sans text-base font-semibold tracking-[0.14em] text-navy uppercase">Sources</h2>
+            <h2 id="sources" className="font-sans text-base font-semibold tracking-[0.14em] text-navy uppercase">Sources and how the numbers are checked</h2>
+            <p className="mt-4">
+              Each figure on this page was read from the report listed below on {market.checked}. Nothing is
+              estimated or filled in. Where a number could not be traced to a published report, it was left out.
+            </p>
             <ul className="mt-4 space-y-3">
               {marketSources.map((s) => (
                 <li key={s.url}>

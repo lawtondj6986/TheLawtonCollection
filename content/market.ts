@@ -12,6 +12,8 @@ export const market = {
   edition: "December 2026",
   // The date the newest figure on the page was published.
   asOf: "December 24, 2026",
+  // The date each figure was read from its original report.
+  checked: "December 25, 2026",
 
   rates: {
     date: "December 24, 2026",

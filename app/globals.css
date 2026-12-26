@@ -148,6 +148,9 @@ html[data-text="larger"] { font-size: 131%; }
 @media (min-width: 380px) and (max-width: 639px) {
   html[data-text] .lockup-name { font-size: 18.5px; }
 }
+@media (max-width: 479px) {
+  html[data-text] .figures { grid-template-columns: 1fr; }
+}
 /* Bigger words need room to wrap. */
 html[data-text] nav[aria-label="Quick links"] a { white-space: normal; }
 html[data-text] :is(h1, h2, h3).whitespace-nowrap { white-space: normal; }

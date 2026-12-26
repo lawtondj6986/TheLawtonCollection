@@ -51,6 +51,7 @@ test("every market figure has a source, a link, and a date", () => {
     assert.match(s.detail, /20\d\d/, `${s.name}: the detail must say which period it covers`);
   }
   assert.match(market.asOf, /20\d\d/);
+  assert.match(market.checked, /20\d\d/, "say when the figures were checked");
   assert.match(market.rates.date, /20\d\d/);
   assert.ok(market.rates.thirtyYear > 0 && market.rates.thirtyYear < 20);
   for (const town of market.cape.towns) {
