@@ -314,7 +314,7 @@ export default function HomePage() {
             ].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="group block h-full border border-line bg-white p-4 transition-colors hover:border-navy sm:p-5">
-                  <span className="flex items-baseline justify-between gap-2 font-serif text-[1.25rem] leading-tight text-navy sm:text-[1.5rem]">
+                  <span className="flex items-baseline justify-between gap-2 font-serif text-[1.25rem] leading-tight text-navy sm:text-[1.5rem] lg:text-[1.3rem]">
                     {item.title}
                     <span aria-hidden className="arrow font-sans text-base text-brass-deep">→</span>
                   </span>

@@ -263,7 +263,7 @@ export function Calculators() {
 
         <div className="lg:sticky lg:top-6 lg:self-start">
           <div className="border-t-2 border-brass bg-navy p-6 text-salt sm:p-9 print:border print:border-navy print:bg-white print:p-4 print:text-navy">
-            <dl className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 sm:[&>*:last-child:nth-child(even)]:col-span-2">
               {results.map((row) => (
                 <div key={row.label} className={`border-t border-brass/50 pt-4 ${row.primary ? "border-t-0 pt-0 sm:col-span-2" : ""}`}>
                   <dt className={row.primary ? "text-[0.85rem] font-bold tracking-[0.14em] text-brass-light uppercase print:text-navy" : "text-base text-salt/85 print:text-navy"}>{row.label}</dt>

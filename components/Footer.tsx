@@ -25,13 +25,13 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="mt-24 bg-navy text-salt print:hidden">
-      <Container className="grid grid-cols-1 gap-12 py-16 md:grid-cols-[22rem_1fr] md:gap-16">
+      <Container className="grid grid-cols-1 gap-12 py-16 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16">
         <div>
           <SignMark />
           <p className="mt-6 font-serif text-xl text-salt italic">{site.line}</p>
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-2">
+        <div className="grid gap-10 sm:grid-cols-2 [&>*]:min-w-0 [&_li]:[overflow-wrap:anywhere]">
           <div>
             <p className="text-[0.82rem] font-semibold tracking-[0.18em] text-brass uppercase">Pages</p>
             <ul className="mt-4 space-y-2">

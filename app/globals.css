@@ -132,7 +132,24 @@
 /* The reader's own text size (components/TextSize.tsx). */
 html[data-text="large"] { font-size: 118%; }
 html[data-text="larger"] { font-size: 131%; }
+/* On a phone the header name and the call bar have no room to grow, so
+   they keep their standard size while everything else gets bigger. */
+@media (max-width: 639px) {
+  html[data-text] .lockup-name { font-size: 16px; }
+  html[data-text] header svg { max-height: 36px; }
+  html[data-text] nav[aria-label="Reach Michelle"] a { font-size: 17px; }
+  html[data-text] nav[aria-label="Reach Michelle"] svg { width: 20px; height: 20px; }
+  html[data-text] header button { font-size: 15px; padding-inline: 12px; }
+}
+@media (max-width: 359px) {
+  html[data-text] nav[aria-label="Quick links"] ul,
+  html[data-text] #guides + ul { grid-template-columns: 1fr; }
+}
+@media (min-width: 380px) and (max-width: 639px) {
+  html[data-text] .lockup-name { font-size: 18.5px; }
+}
 /* Bigger words need room to wrap. */
+html[data-text] nav[aria-label="Quick links"] a { white-space: normal; }
 html[data-text] :is(h1, h2, h3).whitespace-nowrap { white-space: normal; }
 
 /* Windows high-contrast mode drops background colors, so states that are

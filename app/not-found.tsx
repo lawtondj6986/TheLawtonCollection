@@ -23,7 +23,7 @@ export default function NotFound() {
       <Rule className="mx-auto mt-7" />
       <p className="mx-auto mt-7 max-w-xl text-lg text-ink/90">
         The link may be old or mistyped. You can call Michelle at{" "}
-        <a href={telHref} className="link font-semibold">
+        <a href={telHref} className="link font-semibold whitespace-nowrap">
           {site.phone}
         </a>
         , or try one of these:
