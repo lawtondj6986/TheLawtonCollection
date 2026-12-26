@@ -123,7 +123,7 @@ Four calculators, adapted from the Mullings Team client tools: monthly payment, 
 
 ## The gift page (/merry-christmas)
 
-A private page for Michelle: a Christmas greeting and a seven-stop tour of her site. It is not linked from any page, not in the sitemap, and marked so search engines skip it; anyone with the address can still open it. It prints as a one-page card with a QR code (`public/brand/gift-qr.svg`) that opens the page. To remove it, delete `app/merry-christmas/` and the QR file.
+A private page for Michelle: a Christmas greeting and a eight-stop tour of her site. It is not linked from any page, not in the sitemap, and marked so search engines skip it; anyone with the address can still open it. It prints as a one-page card with a QR code (`public/brand/gift-qr.svg`) that opens the page. To remove it, delete `app/merry-christmas/` and the QR file.
 
 ## Market update (/market-report)
 
@@ -148,6 +148,7 @@ All figures live in `content/market.ts`, each beside the source it was read from
 ## Print and share materials (docs/)
 
 - `docs/launch-kit.md`: posts, email, text, and tagged links.
+- `docs/website-report.pdf`: the ten-page report on the design, layout, and features, prepared for Michelle in December 2026.
 - `docs/qr/`: QR codes in navy on cream, PNG for printing and SVG for sign shops. Each one lands on the site with a source tag: `yard-sign`, `flyer`, `open-house`, `business-card`. Print them at least 1 inch wide (3 inches or more on a yard sign rider).
 - `docs/email-signature.html`: open in a browser, copy, paste into the email app's signature settings.
 - Home screen: on an iPhone, open the site in Safari, tap Share → Add to Home Screen. The LC icon and "Lawton Collection" appear like an app. The same works for `/admin`.

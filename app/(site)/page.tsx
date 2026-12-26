@@ -11,6 +11,7 @@ import { brockton, capeTowns, easton, southShoreTowns } from "@/content/places";
 import { Headshot } from "@/components/Headshot";
 import { getListings } from "@/lib/listings";
 import { faq } from "@/content/faq";
+import { market } from "@/content/market";
 import { pageMeta } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
 
@@ -68,6 +69,8 @@ const faqSchema = {
     acceptedAnswer: { "@type": "Answer", text: item.a },
   })),
 };
+
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export default function HomePage() {
   const listings = getListings().slice(0, 2);
@@ -365,6 +368,21 @@ export default function HomePage() {
             </h2>
             <p className="mt-5 max-w-md text-ink/90">
               Rates, prices, and what they mean for your street. No spam. Stop any time.
+            </p>
+            <dl className="figures mt-7 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-5 max-[359px]:grid-cols-1">
+              {[
+                [`${market.rates.thirtyYear}%`, "30-year mortgage rate"],
+                [usd(market.counties.cape.ytd.median), "Cape Cod median price"],
+                [usd(market.counties.southShore[0].ytd.median), "Plymouth County median"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <dd className="font-serif text-[1.55rem] leading-none text-navy tabular-nums">{value}</dd>
+                  <dt className="mt-1.5 text-[0.95rem] leading-snug text-shingle-deep">{label}</dt>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-[0.95rem] text-shingle-deep">
+              As of {market.asOf}. Sources are on the update.
             </p>
             <Link href="/market-report" className="tap mt-3 font-semibold text-navy">
               <span className="border-b border-brass">Read the latest update</span> <span aria-hidden>→</span>

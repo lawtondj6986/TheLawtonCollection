@@ -25,8 +25,14 @@ const stops = [
   {
     href: "/cape-cod",
     name: "The towns you work",
-    body: "Falmouth and the Upper Cape, then Easton and Greater Brockton. Each town has its own page, written in plain words.",
+    body: "Falmouth and the Upper Cape, then Easton and Greater Brockton. Each town has a little history and its real numbers: what homes sell for and how long they take.",
     link: "Walk through Cape Cod",
+  },
+  {
+    href: "/market-report",
+    name: "The market, in plain numbers",
+    body: "This week’s mortgage rates and what they cost each month, with prices for the Cape and the South Shore. Every number says where it came from.",
+    link: "Read the market update",
   },
   {
     href: "/home-value",
@@ -102,7 +108,7 @@ export default function MerryChristmasPage() {
         <div className="mx-auto max-w-3xl">
           <p className="eyebrow">A short tour</p>
           <h2 id="tour-title" className="mt-3 text-[2.5rem] leading-tight sm:text-5xl">
-            Seven things to look at first
+            Eight things to look at first
           </h2>
           <p className="mt-5 max-w-2xl text-lg text-ink/90">
             Each one opens a page of your website. Come back here with the back button whenever you like.
