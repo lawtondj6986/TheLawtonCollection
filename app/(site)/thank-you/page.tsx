@@ -17,7 +17,7 @@ const copy: Record<string, { title: string; body: string }> = {
   },
   letter: {
     title: "You’re on the list.",
-    body: "The first market update is being written now. It will come to your inbox when it’s ready, and you can stop it any time.",
+    body: "The next market update will come to your inbox when the numbers change, and you can stop it any time. The latest one is on the Market update page.",
   },
   default: {
     title: "Thank you. Your note reached Michelle.",

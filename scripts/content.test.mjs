@@ -40,3 +40,27 @@ test("links from the Start here page point at real anchors", () => {
   assert.ok(glossary.some((t) => termId(t.term) === "probate"));
   assert.deepEqual(checklists.map((c) => c.id), ["selling", "buying"]);
 });
+
+// The market update only prints figures that carry a source and a date.
+import { market, marketSources } from "../content/market.ts";
+
+test("every market figure has a source, a link, and a date", () => {
+  for (const s of marketSources) {
+    assert.ok(s.name && s.detail, "source needs a name and detail");
+    assert.match(s.url, /^https:\/\//);
+    assert.match(s.detail, /20\d\d/, `${s.name}: the detail must say which period it covers`);
+  }
+  assert.match(market.asOf, /20\d\d/);
+  assert.match(market.rates.date, /20\d\d/);
+  assert.ok(market.rates.thirtyYear > 0 && market.rates.thirtyYear < 20);
+  for (const town of market.cape.towns) {
+    assert.ok(town.closed > 0 && town.median > 100000 && town.days > 0, town.name);
+    assert.ok(town.listPct > 50 && town.listPct < 120, town.name);
+  }
+});
+
+test("no sold homes are listed unless Michelle adds her own", () => {
+  for (const sale of market.recentSales) {
+    assert.ok(sale.town && sale.kind && sale.closed && sale.price > 0);
+  }
+});

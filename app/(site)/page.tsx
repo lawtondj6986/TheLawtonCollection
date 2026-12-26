@@ -364,9 +364,11 @@ export default function HomePage() {
               Get Michelle&rsquo;s market update by email.
             </h2>
             <p className="mt-5 max-w-md text-ink/90">
-              What sold, what didn&rsquo;t, and what it means for your street. The first one is being written now. No
-              spam. Stop any time.
+              Rates, prices, and what they mean for your street. No spam. Stop any time.
             </p>
+            <Link href="/market-report" className="tap mt-3 font-semibold text-navy">
+              <span className="border-b border-brass">Read the latest update</span> <span aria-hidden>→</span>
+            </Link>
           </div>
           <div className="border border-line bg-white p-6 sm:p-8">
             <SubscribeForm source="/" />
