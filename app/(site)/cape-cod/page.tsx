@@ -4,13 +4,15 @@ import { FrameCard } from "@/components/Cards";
 import { Monogram } from "@/components/Monogram";
 import { capeTowns, villages } from "@/content/places";
 import { placeImages } from "@/content/images";
+import { capeTownNames } from "@/content/towns";
+import { TownCard, TownSources } from "@/components/TownProfile";
 import { pageMeta } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Cape Cod",
   description:
-    "Homes in Falmouth, Woods Hole, West Falmouth, Mashpee, Bourne, and Barnstable. Local notes and straight advice from Michelle Lawton.",
+    "Falmouth, Woods Hole, Mashpee, Bourne, and Barnstable: local notes, history, home prices, and days to sell, each with its source.",
   path: "/cape-cod",
 });
 
@@ -56,6 +58,28 @@ export default function CapeCodPage() {
             />
           ))}
         </div>
+      </Container>
+
+      <Container className="reveal mt-20">
+        <h2 id="towns" className="scroll-mt-28 text-[2.2rem]">Town by town</h2>
+        <Rule className="mt-4" />
+        <p className="mt-6 max-w-3xl text-ink/90">
+          A little history and the current numbers for each town: what homes sell for, how long they take, and who
+          lives there. Each card links to the town&rsquo;s history, its Census profile, and the latest sales
+          report.
+        </p>
+        <ul className="mt-8 grid gap-5 lg:grid-cols-2">
+          {capeTownNames.map((name) => (
+            <TownCard key={name} name={name} id={name.toLowerCase()} />
+          ))}
+        </ul>
+        <div className="mt-8 max-w-4xl">
+          <TownSources />
+        </div>
+        <p className="mt-6 max-w-2xl text-ink/90">
+          Many Cape homes are second homes, so the people and income figures count year-round residents only. For
+          your own street, ask Michelle and she will send you the recent sales.
+        </p>
       </Container>
 
       <Container className="mt-20">

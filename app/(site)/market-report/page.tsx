@@ -44,7 +44,7 @@ function SourceLine({ source, children }: { source: Source; children?: React.Rea
 
 export default function MarketReportPage() {
   const { rates, state, counties } = market;
-  const capeHref: Record<string, string> = { Falmouth: "/cape-cod", Mashpee: "/cape-cod/mashpee", Bourne: "/cape-cod/bourne", Barnstable: "/cape-cod/barnstable" };
+  const capeHref: Record<string, string> = { Falmouth: "/cape-cod#falmouth", Mashpee: "/cape-cod/mashpee", Bourne: "/cape-cod/bourne", Barnstable: "/cape-cod/barnstable" };
   const cape = { period: townPeriod, towns: capeTownNames.map((name) => ({ ...townFacts[name], href: capeHref[name] })), source: townSources[0] };
   const capeCounty = counties.cape;
 
